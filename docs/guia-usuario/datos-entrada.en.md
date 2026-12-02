@@ -14,7 +14,6 @@ These layers represent the road infrastructure susceptible to being affected by 
 |-------|-------------|------|----------|
 | `ID_TRAMO` | Unique segment identifier | Long / String | Yes |
 | `Nombre` | Road or route name | String | No |
-| `Longitud` | Segment length in meters | Double | Yes |
 | `Jerarquía` | Road level (1 = primary, 2 = secondary, 3 = tertiary) | String | No |
 | `ID_País` | Country code (e.g. CR, DO, SV) | String | No |
 | `vul_f` | Vulnerability taxonomy code for flooding | String | Yes |
@@ -79,7 +78,7 @@ Hazard grids are **GeoTIFF rasters** containing, for each cell, the phenomenon i
 | Pluvial / coastal flooding | `pl` / `c` | Water depth | meters |
 | Tsunami | `ts` | Wave height / water depth | meters |
 | Earthquake | `eq` | Peak Ground Acceleration (PGA) | g or gals |
-| Liquefaction | `li` | Susceptibility (scale 1–4) | dimensionless |
+| Liquefaction | `li` | Susceptibility (values from 1 to 5) | dimensionless |
 
 !!! note "Future hazards"
     Landslides and hurricanes are planned for future phases of BSA 2.0, but are not implemented in the current version.

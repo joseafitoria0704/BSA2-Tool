@@ -7,13 +7,15 @@ El BSA 2.0 se ejecuta como un *toolbox* de ArcGIS Pro. A continuación se detall
 | Componente | Versión mínima | Notas |
 |-----------|---------------|-------|
 | **Sistema operativo** | Windows 10 (64 bits) | ArcGIS Pro no está disponible para macOS/Linux. |
-| **ArcGIS Pro** | 3.2.x | Requiere licencia activa (Basic, Standard o Advanced). |
-| **Spatial Analyst** | Incluido en ArcGIS Pro | Extensión necesaria para el muestreo de rásters. Debe estar habilitada. |
+| **ArcGIS Pro** | Por confirmar | Requiere licencia activa. El toolbox `BSA2.atbx` se guardó con ArcGIS Pro 3.4; la documentación original indicaba 3.2.x. |
 | **Entorno Python** | `arcgispro-py3` | Viene incluido con ArcGIS Pro. No se requiere instalación adicional de Python. |
-| **Paquetes Python** | `numpy` ≥ 1.20 | Preinstalado en `arcgispro-py3`; no requiere acción del usuario. |
+| **Paquetes Python** | `numpy` | Preinstalado en `arcgispro-py3`; no requiere acción del usuario. |
 
-!!! warning "Versiones anteriores de ArcGIS Pro"
-    Las versiones anteriores a 3.2 no han sido validadas. Pueden presentar incompatibilidades en la API de `arcpy` y en la gestión de entornos conda.
+!!! warning "Compatibilidad por confirmar"
+    La compatibilidad con versiones de ArcGIS Pro anteriores a la 3.4 no se ha comprobado.
+
+!!! note "Spatial Analyst"
+    El script `BSA2.py` no usa `arcpy.sa` ni activa extensiones: lee los rásters con `arcpy.RasterToNumPyArray`. La documentación original pedía la extensión Spatial Analyst; no se ha podido comprobar en ArcGIS Pro si es necesaria.
 
 ## Hardware recomendado
 

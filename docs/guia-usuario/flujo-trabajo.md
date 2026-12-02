@@ -82,6 +82,6 @@ Una vez finalizada la ejecución:
 
 1. Explore las capas de resultados (`roads_results_*`, `bridges_results_*`, etc.) en ArcGIS Pro. Simbolice los tramos por el campo `Priority` (= DAE total + PAE total) para visualizar el mapa de priorización.
 2. Verifique que los valores de DAE, PAE y Priority son coherentes con el contexto del país (magnitudes, distribución espacial).
-3. Para el análisis multipaís, los resultados pueden cargarse al dashboard del BID, donde se visualizan indicadores de riesgo, curvas de excedencia y rankings de priorización interactivos.
+3. La herramienta no publica dashboards. La carga de resultados al dashboard del BID es un proceso aparte que no forma parte de este repositorio.
 
 Consulte [Resultados](resultados.md) para la descripción completa de los campos de salida y cómo interpretarlos.

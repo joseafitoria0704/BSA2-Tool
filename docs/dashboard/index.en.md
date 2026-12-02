@@ -2,6 +2,9 @@
 
 The **BSA 2.0 Dashboard** is the online interface that allows visualizing, exploring, and interpreting the risk analysis results produced by the tool. It is designed to facilitate dialogue with decision-makers and support investment prioritization in transport infrastructure.
 
+!!! warning "The dashboard is not an output of the tool"
+    `BSA2.py` generates layers in a geodatabase. The dashboards are built and published separately in ArcGIS Online; this repository does not include the code or files to generate them.
+
 <!-- FALTA CAPTURA: vista general del dashboard (pantalla completa con ambas pestañas visibles) -->
 
 !!! info "One dashboard per country"

@@ -104,6 +104,9 @@ $$
 \text{EAL} \approx \sum_{i=1}^{n-1} \frac{L_i + L_{i+1}}{2} \cdot \left(\frac{1}{T_{r,i}} - \frac{1}{T_{r,i+1}}\right)
 $$
 
+!!! note "Manual calculation"
+    The PML is part of the methodology, but the tool does not compute it or generate the LEC as a file.
+
 ## PML: Probable Maximum Loss
 
 **PML** corresponds to the estimated damage or loss for the **reference design event**, typically $T_r = 500$ years. It is read directly from the LEC at the point corresponding to that exceedance frequency ($\lambda = 1/500 = 0.002$ per year).

@@ -74,7 +74,7 @@ Tsunami and liquefaction were not available for this run.
 
 ## How to reproduce the analysis
 
-Requires ArcGIS Pro 3.2 or later with the Spatial Analyst extension (see [Installation](../getting-started/instalacion.md)).
+Requires ArcGIS Pro (the toolbox was saved with version 3.4; see [Installation](../getting-started/instalacion.md)).
 
 1. **Prepare a working folder.** Copy the `ejemplos/costa-rica/` folder to your computer, for example to `C:\BSA2_CostaRica\`.
 2. **Copy the toolbox next to the data.** Copy `BSA2.atbx` and `BSA2.py` (the repository's `toolbox/` folder) into the working folder. The tool creates its outputs (`BSA2.gdb` and `Loc/`) where `BSA2.py` is located, and both files must be together.

@@ -43,7 +43,6 @@ Capa vectorial de polilíneas que representa la red de carreteras a analizar. Es
 | `vul_f` | String | Código de taxonomía de vulnerabilidad para amenazas de inundación (ej. `H_TRNP`). |
 | `vul_eq` | String | Código de taxonomía de vulnerabilidad para sismo. |
 | `rep_cost_k` | Double | Costo de reposición del tramo **por kilómetro**, en la unidad monetaria de la corrida (el script lo divide entre 1000 para obtener el costo por metro). |
-| `Longitud` | Double | Longitud del segmento en metros. |
 | `T9`–`T15` | Double | Tránsito Promedio Diario Anual (TPDA) por tipo de vehículo. |
 
 ### (1) Puentes — `bridge_path` *(opcional)*
@@ -93,7 +92,7 @@ Rásters con Aceleración Pico del Suelo (PGA) para cada Tr.
 
 ### (8) Licuefacción — `liquefa_raw` *(opcional)*
 
-Un único ráster con valores de susceptibilidad a la licuefacción (escala 1–4). Se usa solo cuando hay amenaza sísmica; modifica la función de vulnerabilidad aplicada a cada elemento.
+Un único ráster con valores de susceptibilidad a la licuefacción (valores de 1 a 5). Se usa solo cuando hay amenaza sísmica; modifica la función de vulnerabilidad aplicada a cada elemento.
 
 ### (9) Polígono de cambio climático — `mod_tp_poly` *(opcional)*
 
@@ -127,7 +126,7 @@ CSV con los costos operativos y la ocupación promedio por taxonomía de vehícu
 
 Valor escalar del Producto Interno Bruto per cápita diario del país, expresado en USD. Se usa para valorar el tiempo de viaje perdido por usuarios durante la interrupción del servicio vial.
 
-**Ejemplo (Costa Rica):** `45249.62`
+**Ejemplo (Costa Rica):** `45249.62` (unidad monetaria por confirmar; ver [Caso de ejemplo](../guia-usuario/caso-ejemplo.md#limitaciones-conocidas))
 
 !!! tip "Cálculo del PIB per cápita por día"
     Si solo se dispone del PIB per cápita anual, divídalo entre 365 para obtener el valor diario (p. ej., USD 16,500/año ÷ 365 ≈ USD 45.2/día). Confirme la unidad con el equipo de proyecto antes de ingresar el valor.

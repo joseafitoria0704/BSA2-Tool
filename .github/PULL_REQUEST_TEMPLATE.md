@@ -7,7 +7,7 @@ _Describa qué cambió en el código o en la documentación y por qué eso mejor
 _Enlaces a entradas de blog, bibliotecas o recursos utilizados._
 
 ## Verificación
-- [ ] Si cambió `toolbox/BSA2.py` o `toolbox/BSA2.atbx`: la corrida del caso de referencia (`ejemplos/costa-rica/`) termina sin errores.
+- [ ] Si cambió `toolbox/BSA2.py` o `toolbox/BSA2.atbx`: se probó en ArcGIS Pro y se describen los datos usados y los resultados obtenidos.
 - [ ] Si cambió la documentación: `mkdocs build --strict` pasa y el cambio está en español (`.md`) y en inglés (`.en.md`).
 - [ ] Se respetó la terminología DAE / PAE / PML de `CONTRIBUTING.md`.
 - [ ] Se actualizó `CHANGELOG.md`.

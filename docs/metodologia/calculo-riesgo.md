@@ -104,6 +104,9 @@ $$
 \text{PAE} \approx \sum_{i=1}^{n-1} \frac{L_i + L_{i+1}}{2} \cdot \left(\frac{1}{T_{r,i}} - \frac{1}{T_{r,i+1}}\right)
 $$
 
+!!! note "Cálculo manual"
+    La PML es parte de la metodología, pero la herramienta no la calcula ni genera la CEP como archivo.
+
 ## PML: Pérdida Máxima Probable
 
 La **PML** corresponde al daño o pérdida estimado para el **evento de diseño de referencia**, típicamente $T_r = 500$ años. Se lee directamente de la CEP en el punto correspondiente a esa frecuencia de excedencia ($\lambda = 1/500 = 0.002$ por año).

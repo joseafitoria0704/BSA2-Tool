@@ -57,7 +57,7 @@
 
 ??? question "What is the Probable Maximum Loss (PML) and how is it used?"
 
-    The **PML** (Probable Maximum Loss) is the estimated loss associated with a specific design event, generally corresponding to a return period of 500 years. Unlike EAD and EAL (which are annual averages), PML represents an extreme scenario useful for sizing contingency funds, insurance, or high-standard structural measures.
+    The **PML** (Probable Maximum Loss) is the estimated loss associated with a specific design event, generally corresponding to a return period of 500 years. Unlike EAD and EAL (which are annual averages), PML represents an extreme scenario useful for sizing contingency funds, insurance, or high-standard structural measures. The tool does not compute it: it is read manually from the damage or loss fields of the design return period.
 
 ---
 
@@ -78,7 +78,7 @@
 
 ??? question "Is BSA 2.0 free to use?"
 
-    Not at this stage. The project is distributed under the **IDB Open-Source Software License**, but it is not yet publicly available. Access to the tool and data is restricted to teams authorized by the Inter-American Development Bank. See the [License](../licencia.md) page for full terms.
+    The software is distributed under the **IDB Open-Source Software License** (see [License](../licencia.md)) and this copy of the code is published on [GitHub](https://github.com/joseafitoria0704/BSA2-Tool). Official publication by the IDB and access to each country's data should be checked with the project team.
 
 ---
 

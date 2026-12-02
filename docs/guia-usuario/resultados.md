@@ -13,6 +13,9 @@ Al finalizar la ejecución del toolbox BSA2, la herramienta genera una geodataba
 
 El `<timestamp>` corresponde a la fecha y hora de ejecución en formato `YYYYMMDD_HHMMSS` (p. ej. `roads_results_20260413_172736`). Esto permite mantener el historial de múltiples corridas sin sobreescribir resultados anteriores.
 
+!!! note "Unidad monetaria"
+    La herramienta no convierte monedas: las cifras salen en la misma unidad que los costos y el PIB que se ingresan. Donde esta página dice USD, se asume que los insumos están en USD.
+
 ## Métricas de salida por tramo
 
 ### DAE — Daño Anual Esperado
@@ -49,6 +52,9 @@ La **PAE** (*Expected Annual Loss*, EAL) representa la **pérdida económica fun
 ### PML — Pérdida Máxima Probable
 
 La **PML** (*Probable Maximum Loss*) corresponde al daño o pérdida esperados para un **evento de diseño específico** (generalmente Tr = 500 años). Se obtiene leyendo el valor del campo `damage_{amenaza}_500` o `loss_{amenaza}_500` de la capa de resultados.
+
+!!! warning "La herramienta no calcula la PML"
+    No existe un campo `PML` en las salidas, ni se genera un archivo con la curva de excedencia. El valor se lee a mano de los campos indicados, siempre que la corrida incluya el periodo de retorno de diseño.
 
 ### Priority — Índice de Priorización
 

@@ -22,8 +22,9 @@ reconocida en la lista de atribuciones del `README.md`.
 
 1. Haga un *fork* del repositorio y cree una rama descriptiva (por ejemplo,
    `feat/amenaza-deslizamientos` o `docs/corrige-glosario`).
-2. Desarrolle el cambio. Si modifica el motor, valide la corrida con el caso de
-   referencia de `ejemplos/costa-rica/`.
+2. Desarrolle el cambio. Si modifica el motor, pruébelo en ArcGIS Pro y describa los
+   datos usados y los resultados obtenidos. El caso de `ejemplos/costa-rica/` todavía no
+   puede ejecutarse porque faltan los rásters de amenaza.
 3. Si modifica la documentación, compruebe que el sitio se construye sin errores:
 
     ```bash

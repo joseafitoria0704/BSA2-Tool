@@ -11,6 +11,13 @@ origen: [keom0891/BSA2](https://github.com/keom0891/BSA2) (motor de cálculo) y
 
 ## [Sin publicar]
 
+### Corregido
+- Se retiran afirmaciones sin respaldo en el código: pertenencia al catálogo del BID,
+  cálculo de la PML, generación de curvas de excedencia y dashboards, criticidad
+  multicriterio, obligatoriedad de Spatial Analyst, versión mínima 3.2 de ArcGIS Pro,
+  atributo `Longitud` como requerido y validación con el caso de Costa Rica.
+- Los valores de licuefacción que lee el código van de 1 a 5 (no de 1 a 4).
+
 ### Añadido
 - Plantillas de *issue* y de *pull request* (`.github/`) y workflow de OpenSSF Scorecard,
   según `EL-BID/Plantilla-de-repositorio`.

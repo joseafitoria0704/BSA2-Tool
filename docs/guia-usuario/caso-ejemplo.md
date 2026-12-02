@@ -74,7 +74,7 @@ Tsunami y licuefacción no estuvieron disponibles para esta corrida.
 
 ## Cómo reproducir el análisis
 
-Requiere ArcGIS Pro 3.2 o superior con la extensión Spatial Analyst (ver [Instalación](../getting-started/instalacion.md)).
+Requiere ArcGIS Pro (el toolbox se guardó con la versión 3.4; ver [Instalación](../getting-started/instalacion.md)).
 
 1. **Prepare una carpeta de trabajo.** Copie la carpeta `ejemplos/costa-rica/` a su equipo, por ejemplo a `C:\BSA2_CostaRica\`.
 2. **Copie el toolbox junto a los datos.** Copie `BSA2.atbx` y `BSA2.py` (carpeta `toolbox/` del repositorio) a la carpeta de trabajo. La herramienta crea sus resultados (`BSA2.gdb` y `Loc/`) donde está `BSA2.py`, y ambos archivos deben estar juntos.

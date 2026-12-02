@@ -14,7 +14,6 @@ Estas capas representan la infraestructura vial susceptible de ser afectada por 
 |-------|-------------|------|-------------|
 | `ID_TRAMO` | Identificador único del tramo | Long / String | Sí |
 | `Nombre` | Nombre de la carretera o ruta | String | No |
-| `Longitud` | Longitud del tramo en metros | Double | Sí |
 | `Jerarquía` | Nivel de la vía (1 = primaria, 2 = secundaria, 3 = terciaria) | String | No |
 | `ID_País` | Código del país (p. ej. CR, DO, SV) | String | No |
 | `vul_f` | Código de taxonomía de vulnerabilidad para inundación | String | Sí |
@@ -79,7 +78,7 @@ Las mallas de amenaza son **rásters GeoTIFF** que contienen, para cada celda, l
 | Inundación pluvial / costera | `pl` / `c` | Tirante hídrico | metros |
 | Tsunami | `ts` | Altura de ola / tirante hídrico | metros |
 | Sismo | `eq` | Aceleración Pico del Suelo (PGA) | g o gales |
-| Licuefacción | `li` | Susceptibilidad (escala 1–4) | adimensional |
+| Licuefacción | `li` | Susceptibilidad (valores de 1 a 5) | adimensional |
 
 !!! note "Amenazas futuras"
     Los deslizamientos y huracanes están previstos para fases futuras del BSA 2.0, pero no están implementados en la versión actual.

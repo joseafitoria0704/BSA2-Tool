@@ -57,7 +57,7 @@
 
 ??? question "¿Qué es la Pérdida Máxima Probable (PML) y cómo se usa?"
 
-    La **PML** (Pérdida Máxima Probable) es la pérdida estimada asociada a un evento de diseño específico, generalmente el correspondiente a un período de retorno de 500 años. A diferencia del DAE y el PAE (que son promedios anuales), la PML representa un escenario extremo útil para el dimensionamiento de fondos de contingencia, seguros o medidas estructurales de alto estándar.
+    La **PML** (Pérdida Máxima Probable) es la pérdida estimada asociada a un evento de diseño específico, generalmente el correspondiente a un período de retorno de 500 años. A diferencia del DAE y el PAE (que son promedios anuales), la PML representa un escenario extremo útil para el dimensionamiento de fondos de contingencia, seguros o medidas estructurales de alto estándar. La herramienta no la calcula: se lee a mano de los campos de daño o pérdida del periodo de retorno de diseño.
 
 ---
 
@@ -78,7 +78,7 @@
 
 ??? question "¿El BSA 2.0 es de uso libre?"
 
-    No en esta etapa. El proyecto se distribuye bajo la **Licencia de Software de Código Abierto del BID**, pero aún no está disponible públicamente. El acceso a la herramienta y los datos es restringido a equipos autorizados por el Banco Interamericano de Desarrollo. Consulte la página [Licencia](../licencia.md) para los términos completos.
+    El software se distribuye bajo la **Licencia de Software de Código Abierto del BID** (ver [Licencia](../licencia.md)) y esta copia del código está publicada en [GitHub](https://github.com/joseafitoria0704/BSA2-Tool). La publicación oficial por el BID y el acceso a los datos de cada país deben consultarse con el equipo del proyecto.
 
 ---
 

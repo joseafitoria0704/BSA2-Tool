@@ -4,15 +4,12 @@ Esta página describe los pasos para instalar ArcGIS Pro, agregar el toolbox `BS
 
 ## 1. Instalar ArcGIS Pro
 
-1. Descargue ArcGIS Pro 3.2.x desde el portal de licencias de su organización o desde [My Esri](https://my.esri.com).
+1. Descargue ArcGIS Pro desde el portal de licencias de su organización o desde [My Esri](https://my.esri.com). El toolbox se guardó con la versión 3.4.
 2. Ejecute el instalador con privilegios de administrador.
 3. Al iniciar ArcGIS Pro por primera vez, inicie sesión con su cuenta de organización ArcGIS Online o con una licencia de portal Enterprise.
-4. Active la extensión **Spatial Analyst**:
-    - Vaya a **Project → Licensing → Configure your licensing options**.
-    - En la lista de extensiones, active **Spatial Analyst**.
 
-!!! warning "Licencia requerida"
-    El BSA 2.0 requiere que la extensión Spatial Analyst esté activa. Sin ella, el toolbox generará un error al intentar leer rásters de amenaza.
+!!! note "Spatial Analyst"
+    La documentación original pedía activar la extensión Spatial Analyst, pero el script no la usa ni la activa. No se ha podido comprobar en ArcGIS Pro si es necesaria; si la lectura de rásters falla, pruebe a activarla en **Project → Licensing**.
 
 ## 2. Crear o abrir un proyecto ArcGIS Pro
 
@@ -53,8 +50,7 @@ Para verificar que el entorno está disponible:
 
 Confirme que la instalación es correcta antes de la primera ejecución:
 
-- [ ] ArcGIS Pro 3.2.x instalado y con sesión activa.
-- [ ] Extensión Spatial Analyst activada.
+- [ ] ArcGIS Pro instalado y con sesión activa.
 - [ ] `BSA2.atbx` visible en el panel Catalog de su proyecto.
 - [ ] Python Window responde correctamente (paso 4).
 - [ ] Datos de entrada organizados según la estructura recomendada (ver [Organización de datos](organizacion-datos.md)).

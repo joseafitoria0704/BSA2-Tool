@@ -2,6 +2,9 @@
 
 The criticality module evaluates the **relative importance** of road infrastructure elements — roads, bridges, intersections — within the transport network. Its objective is to identify those segments or structures whose interruption would generate the greatest functional or economic consequences, serving as a basis for informing the alternative routes traffic must take when a segment becomes disabled by a natural event.
 
+!!! warning "Not implemented as a multi-criteria analysis"
+    The current tool does not compute a multi-criteria score. Criticality only enters through the disruption loss (PAE): shortest alternative route (Dijkstra), vehicle operating costs, occupancy, traffic and GDP per capita.
+
 ## Definition of criticality in the road network
 
 Criticality is a combined measure that integrates:

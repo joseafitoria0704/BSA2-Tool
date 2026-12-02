@@ -4,15 +4,12 @@ This page describes the steps to install ArcGIS Pro, add the `BSA2.atbx` toolbox
 
 ## 1. Install ArcGIS Pro
 
-1. Download ArcGIS Pro 3.2.x from your organization's licensing portal or from [My Esri](https://my.esri.com).
+1. Download ArcGIS Pro from your organization's licensing portal or from [My Esri](https://my.esri.com). The toolbox was saved with version 3.4.
 2. Run the installer with administrator privileges.
 3. When starting ArcGIS Pro for the first time, sign in with your ArcGIS Online organization account or an Enterprise portal license.
-4. Activate the **Spatial Analyst** extension:
-    - Go to **Project → Licensing → Configure your licensing options**.
-    - In the extensions list, activate **Spatial Analyst**.
 
-!!! warning "License required"
-    BSA 2.0 requires the Spatial Analyst extension to be active. Without it, the toolbox will generate an error when trying to read hazard rasters.
+!!! note "Spatial Analyst"
+    The original documentation asked to enable the Spatial Analyst extension, but the script neither uses nor checks it out. Whether it is needed could not be verified in ArcGIS Pro; if reading the rasters fails, try enabling it under **Project → Licensing**.
 
 ## 2. Create or open an ArcGIS Pro project
 
@@ -53,8 +50,7 @@ To verify that the environment is available:
 
 Confirm that the installation is correct before the first run:
 
-- [ ] ArcGIS Pro 3.2.x installed and with an active session.
-- [ ] Spatial Analyst extension activated.
+- [ ] ArcGIS Pro installed and with an active session.
 - [ ] `BSA2.atbx` visible in the Catalog panel of your project.
 - [ ] Python Window responds correctly (step 4).
 - [ ] Input data organized according to the recommended structure (see [Data organization](organizacion-datos.md)).

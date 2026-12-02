@@ -13,6 +13,9 @@ Upon completion of the BSA2 toolbox run, the tool generates a file geodatabase (
 
 The `<timestamp>` corresponds to the execution date and time in `YYYYMMDD_HHMMSS` format (e.g., `roads_results_20260413_172736`). This allows maintaining a history of multiple runs without overwriting previous results.
 
+!!! note "Monetary unit"
+    The tool does not convert currencies: figures come out in the same unit as the costs and GDP entered. Where this page says USD, the inputs are assumed to be in USD.
+
 ## Output metrics per segment
 
 ### EAD — Expected Annual Damage
@@ -49,6 +52,9 @@ The **EAL** (*PAE* in Spanish) represents the annualized **functional economic l
 ### PML — Probable Maximum Loss
 
 The **PML** (*Pérdida Máxima Probable*) corresponds to the expected damage or loss for a **specific design event** (generally Tr = 500 years). It is obtained by reading the value of the field `damage_{hazard}_500` or `loss_{hazard}_500` from the result layer.
+
+!!! warning "The tool does not compute the PML"
+    There is no `PML` field in the outputs and no exceedance curve file is generated. The value is read manually from the fields above, provided the run includes the design return period.
 
 ### Priority — Prioritization Index
 

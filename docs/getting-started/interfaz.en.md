@@ -43,7 +43,6 @@ Polyline vector layer representing the road network to analyze. It is the only s
 | `vul_f` | String | Vulnerability taxonomy code for flood hazards (e.g., `H_TRNP`). |
 | `vul_eq` | String | Vulnerability taxonomy code for earthquake. |
 | `rep_cost_k` | Double | Segment replacement cost **per kilometer**, in the monetary unit of the run (the script divides it by 1000 to obtain the cost per meter). |
-| `Longitud` | Double | Segment length in meters. |
 | `T9`–`T15` | Double | Annual Average Daily Traffic (AADT) by vehicle type. |
 
 ### (1) Bridges — `bridge_path` *(optional)*
@@ -93,7 +92,7 @@ Rasters with Peak Ground Acceleration (PGA) for each Tr.
 
 ### (8) Liquefaction — `liquefa_raw` *(optional)*
 
-A single raster with liquefaction susceptibility values (scale 1–4). Used only when there is seismic hazard; modifies the vulnerability function applied to each element.
+A single raster with liquefaction susceptibility values (values from 1 to 5). Used only when there is seismic hazard; modifies the vulnerability function applied to each element.
 
 ### (9) Climate change polygon — `mod_tp_poly` *(optional)*
 
@@ -127,7 +126,7 @@ CSV with operating costs and average occupancy by vehicle taxonomy (T9–T15). R
 
 Scalar value of the country's daily GDP per capita, expressed in USD. Used to value travel time lost by users during road service interruption.
 
-**Example (Costa Rica):** `45249.62`
+**Example (Costa Rica):** `45249.62` (monetary unit to be confirmed; see [Case Study](../guia-usuario/caso-ejemplo.md#known-limitations))
 
 !!! tip "Calculating GDP per capita per day"
     If only the annual GDP per capita is available, divide it by 365 to get the daily value (e.g., USD 16,500/year ÷ 365 ≈ USD 45.2/day). Confirm the unit with the project team before entering the value.

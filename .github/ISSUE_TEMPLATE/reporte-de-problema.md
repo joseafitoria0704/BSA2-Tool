@@ -26,7 +26,7 @@ Pasos para reproducir el comportamiento. Si es posible, adjunte el archivo `Loc/
 
 #### Especificaciones
 - Versión de ArcGIS Pro (y licencia: Basic / Standard / Advanced):
-- Extensión Spatial Analyst activa (sí/no):
+- Extensiones de ArcGIS Pro activas:
 - Sistema operativo:
 - Versión del BSA 2.0 (ver `CHANGELOG.md`):
 
@@ -54,7 +54,7 @@ Steps to reproduce the behavior. If possible, attach the run's `Loc/run_config_<
 
 #### Specifications
 - ArcGIS Pro version (and license level: Basic / Standard / Advanced):
-- Spatial Analyst extension enabled (yes/no):
+- ArcGIS Pro extensions enabled:
 - Operating system:
 - BSA 2.0 version (see `CHANGELOG.md`):
 

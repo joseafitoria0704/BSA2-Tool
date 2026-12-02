@@ -53,7 +53,7 @@ The full workflow is explained in the [User Guide](https://joseafitoria0704.gith
 
 ### Steps to run it
 
-Requires ArcGIS Pro 3.2 or later with the **Spatial Analyst** extension (see the [installation guide](../../README-EN.md#installation-guide)).
+Requires ArcGIS Pro (the toolbox was saved with version 3.4; see the [installation guide](../../README-EN.md#installation-guide)).
 
 1. **Prepare a working folder.** Copy this folder (`ejemplos/costa-rica/`) to your computer, for example to `C:\BSA2_CostaRica\`.
 2. **Copy the toolbox next to the data.** Copy `toolbox/BSA2.atbx` and `toolbox/BSA2.py` into that working folder. The tool creates its outputs (`BSA2.gdb` and `Loc/`) in the folder where `BSA2.py` is located, and both files must be in the same folder.

@@ -53,7 +53,7 @@ El flujo completo está explicado en la [Guía de Usuario](https://joseafitoria0
 
 ### Pasos para ejecutarlo
 
-Requiere ArcGIS Pro 3.2 o superior con la extensión **Spatial Analyst** (ver [Guía de instalación](../../README.md#guía-de-instalación)).
+Requiere ArcGIS Pro (el toolbox se guardó con la versión 3.4; ver [Guía de instalación](../../README.md#guía-de-instalación)).
 
 1. **Prepare una carpeta de trabajo.** Copie esta carpeta (`ejemplos/costa-rica/`) a su equipo, por ejemplo a `C:\BSA2_CostaRica\`.
 2. **Copie el toolbox junto a los datos.** Copie `toolbox/BSA2.atbx` y `toolbox/BSA2.py` a esa carpeta de trabajo. La herramienta crea sus resultados (`BSA2.gdb` y `Loc/`) en la carpeta donde está `BSA2.py`, y los dos archivos deben estar en la misma carpeta.

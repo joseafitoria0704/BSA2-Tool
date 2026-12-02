@@ -2,6 +2,9 @@
 
 El módulo de criticidad evalúa la **importancia relativa** de los elementos de infraestructura vial —vías, puentes, intersecciones— dentro de la red de transporte. Su objetivo es identificar aquellos tramos o estructuras cuya interrupción generaría mayores consecuencias funcionales o económicas, sirviendo de base para informar las vías alternativas que debe tomar el tráfico cuando un segmento queda inhabilitado por un evento natural.
 
+!!! warning "No implementado como análisis multicriterio"
+    La herramienta actual no calcula un puntaje multicriterio. La criticidad solo interviene a través de la pérdida por interrupción (PAE): ruta alterna más corta (Dijkstra), costos de operación vehicular, ocupación, tránsito y PIB per cápita.
+
 ## Definición de criticidad en la red vial
 
 La criticidad es una medida combinada que integra:

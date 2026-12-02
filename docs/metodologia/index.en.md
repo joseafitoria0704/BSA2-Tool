@@ -4,6 +4,9 @@ The **Blue Spot Analysis 2.0** (BSA 2.0) is a risk assessment and prioritization
 
 The methodology adopts a **simplified probabilistic approach**: rather than simulating exhaustive event catalogs, it draws on hazard intensity grids associated with discrete return periods, and estimates expected damage and loss through numerical integration. This balance between technical rigor and operational feasibility makes it applicable in contexts with variable data availability, which is the typical situation in Latin America and the Caribbean.
 
+!!! warning "Methodology and scope of the tool"
+    These pages describe the methodology. The current tool (`BSA2.py`) computes damage per event, DAE, PAE (from alternative routes), the `Priority` field and climate change variants. It does **not** compute the PML, does not generate exceedance curve files, does not apply a multi-criteria criticality score and does not publish dashboards.
+
 ## The four components
 
 | Component | Question it answers | Primary metric |
@@ -52,7 +55,7 @@ flowchart TD
 
 BSA 2.0 is currently implemented in three countries:
 
-- **Dominican Republic** — reference case, basis of the online dashboard.
+- **Dominican Republic** — basis of the online dashboard.
 - **Costa Rica** — second implementation.
 - **El Salvador** — third implementation.
 

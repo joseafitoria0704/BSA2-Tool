@@ -1,5 +1,3 @@
-*Esta herramienta digital forma parte del catálogo de herramientas del **Banco Interamericano de Desarrollo**. Puedes conocer más sobre la iniciativa del BID en [https://knowledge.iadb.org/es/codigo-para-el-desarrollo](https://knowledge.iadb.org/es/codigo-para-el-desarrollo)*
-
 <p align="center"><img src="docs/assets/logo-bid.png" alt="Banco Interamericano de Desarrollo" height="80"/></p>
 
 <h1 align="center">Blue Spot Analysis 2.0 (BSA 2.0)</h1>
@@ -7,7 +5,7 @@
 <p align="center"><b>Priorización de inversiones en infraestructura de transporte a partir del riesgo ante amenazas naturales</b></p>
 
 ![version](https://img.shields.io/badge/version-0.3.0-blue)
-![ArcGIS Pro](https://img.shields.io/badge/ArcGIS%20Pro-3.2%2B-2C7AC3)
+![ArcGIS Pro](https://img.shields.io/badge/ArcGIS%20Pro-toolbox-2C7AC3)
 ![python](https://img.shields.io/badge/python-arcgispro--py3-3776AB)
 ![docs](https://img.shields.io/badge/docs-MkDocs%20Material-526CFE)
 ![license](https://img.shields.io/badge/license-IDB%20Open%20Source-lightgrey)
@@ -49,21 +47,20 @@ El análisis combina cuatro componentes:
 
 | Módulo | Qué representa |
 | --- | --- |
-| **Amenaza** | Intensidad de los eventos naturales para varios periodos de retorno: inundación fluvial, inundación pluvial/costera, sismo, tsunami y licuefacción, con modificadores opcionales por cambio climático |
+| **Amenaza** | Intensidad de los eventos naturales para varios periodos de retorno: inundación fluvial, inundación costera, sismo, tsunami y licuefacción, con modificadores opcionales por cambio climático |
 | **Exposición** | Red vial y sus componentes (tramos, puentes, túneles y drenajes), con costos de reposición y tránsito |
 | **Vulnerabilidad** | Funciones de vulnerabilidad (relación media de daño) por taxonomía de activo y tipo de amenaza |
 | **Criticidad** | Importancia funcional de cada tramo, que se estima con rutas alternas (algoritmo de Dijkstra) y costos de operación vehicular |
 
-Con ellos la herramienta estima, para cada activo:
+Con ellos la herramienta calcula, para cada activo:
 
 - **DAE**, Daño Anual Esperado (*EAD*): daño físico directo a la infraestructura.
 - **PAE**, Pérdida Anual Esperada (*EAL*): pérdida económica por la interrupción del tránsito.
-- **PML**, Pérdida Máxima Probable, asociada a un evento de diseño.
 - Un **índice de priorización** de activos.
 
-Los resultados alimentan mapas de daños y de pérdidas, curvas de excedencia y rankings de priorización, y se publican en un dashboard en línea para los tomadores de decisión.
+Los resultados son capas en una geodatabase, con las que se pueden mapear los daños y las pérdidas y ordenar los activos por prioridad. La metodología define además la **PML** (Pérdida Máxima Probable), pero **la herramienta no la calcula**: se lee a mano de los campos `damage_*` y `loss_*` del periodo de retorno de diseño. La herramienta tampoco genera archivos de curvas de excedencia (las integra internamente para obtener el DAE y la PAE) ni publica dashboards.
 
-El BSA 2.0 ya se aplicó en **República Dominicana** (caso de referencia), **Costa Rica** y **El Salvador**. La herramienta es fruto del trabajo conjunto de las divisiones de **Transporte (TSP)**, **Gestión de Riesgo de Desastres (DRM)** y **Cambio Climático (CCS)** del BID.
+El BSA 2.0 ya se aplicó en **República Dominicana**, **Costa Rica** y **El Salvador**. La herramienta es fruto del trabajo conjunto de las divisiones de **Transporte (TSP)**, **Gestión de Riesgo de Desastres (DRM)** y **Cambio Climático (CCS)** del BID.
 
 Este repositorio reúne en un solo lugar:
 
@@ -87,14 +84,14 @@ El BSA 2.0 se usa por completo desde la interfaz gráfica de ArcGIS Pro, sin pro
     | --- | --- | --- |
     | 0 | `roads_path` | Red vial (obligatorio) |
     | 1–3 | `bridge_path`, `tunnel_path`, `draina_path` | Puentes, túneles y drenajes (opcionales) |
-    | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Rásters de amenaza: inundación fluvial, pluvial/costera, tsunami, sismo y licuefacción |
+    | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Rásters de amenaza: inundación fluvial, costera, tsunami, sismo y licuefacción |
     | 9 | `mod_tp_poly` | Polígono de modificadores por cambio climático (opcional) |
     | 10 | `vulner_data` | Base de funciones de vulnerabilidad, por ejemplo `FVU_BSA_V3.csv` (obligatorio) |
     | 11 | `operat_data` | Base de costos de operación vehicular, por ejemplo `OCO_BSA_CR_V1.csv` (opcional) |
     | 12 | `gdppca_doub` | PIB per cápita por día (opcional) |
     | 13 | `road_segme` | Longitud de segmento en metros (obligatorio) |
 
-6. **Revisar los resultados y cargarlos al dashboard.** La herramienta crea en `BSA2.gdb`, junto al script, las capas `roads_results_<fecha>`, `bridges_results_<fecha>`, `tunnels_results_<fecha>` y `drainage_results_<fecha>`, con los campos DAE, PAE y Priority. También guarda un registro de la corrida en `Loc/run_config_<fecha>.loc`.
+6. **Revisar los resultados.** La herramienta crea en `BSA2.gdb`, junto al script, las capas `roads_results_<fecha>`, `bridges_results_<fecha>`, `tunnels_results_<fecha>` y `drainage_results_<fecha>`, con los campos DAE, PAE y Priority. También guarda un registro de la corrida en `Loc/run_config_<fecha>.loc`. La carga a un dashboard es un proceso aparte que la herramienta no realiza.
 
 El paso a paso detallado está en la sección **Guía de Usuario** del [sitio de documentación](#documentación-completa). Los dashboards de resultados de cada país están en la sección **Dashboard → Resultados por país**.
 
@@ -107,10 +104,9 @@ El paso a paso detallado está en la sección **Guía de Usuario** del [sitio de
 | Componente | Versión | Notas |
 | --- | --- | --- |
 | Sistema operativo | Windows 10/11 (64 bits) | ArcGIS Pro no está disponible para macOS ni Linux |
-| ArcGIS Pro | 3.2.x o superior | Requiere licencia activa (Basic, Standard o Advanced) |
-| Spatial Analyst | Extensión de ArcGIS Pro | Necesaria para muestrear los rásters de amenaza |
+| ArcGIS Pro | Por confirmar | Requiere licencia activa. El toolbox se guardó con ArcGIS Pro 3.4; la documentación original indicaba 3.2.x |
 | Python | `arcgispro-py3` | Incluido con ArcGIS Pro |
-| Hardware | 16 GB de RAM (se recomiendan 32 GB) | Los análisis nacionales con rásters de alta resolución consumen mucha memoria |
+| Hardware (orientativo) | 16 GB de RAM (se recomiendan 32 GB) | Valores de la documentación original, no verificados |
 
 ## Dependencias
 
@@ -122,7 +118,9 @@ El motor de cálculo usa solo paquetes incluidos en el entorno `arcgispro-py3`:
 | [`numpy`](https://numpy.org/) | Cálculo numérico | BSD-3-Clause |
 | Biblioteca estándar de Python (`csv`, `re`, `os`, `heapq`, `ast`, `datetime`, `typing`, `collections`) | Utilidades | PSF |
 
-> ⚠️ **Dependencia de software propietario.** El BSA 2.0 depende de ArcGIS Pro y `arcpy`, que son software comercial de Esri. Su ejecución requiere una licencia válida de ArcGIS Pro con la extensión Spatial Analyst.
+> ⚠️ **Dependencia de software propietario.** El BSA 2.0 depende de ArcGIS Pro y `arcpy`, que son software comercial de Esri. Su ejecución requiere una licencia válida de ArcGIS Pro.
+>
+> El script no usa `arcpy.sa` ni activa extensiones (lee los rásters con `arcpy.RasterToNumPyArray`). La documentación original pedía la extensión Spatial Analyst; no se ha podido comprobar en ArcGIS Pro si es necesaria.
 
 ## Instalación del toolbox
 
@@ -132,7 +130,7 @@ El motor de cálculo usa solo paquetes incluidos en el entorno `arcgispro-py3`:
     git clone https://github.com/joseafitoria0704/BSA2-Tool.git
     ```
 
-2. Abrir ArcGIS Pro y activar la extensión **Spatial Analyst** en **Project → Licensing**.
+2. Abrir ArcGIS Pro.
 3. En el panel **Catalog**, hacer clic derecho en **Toolboxes → Add Toolbox** y seleccionar `toolbox/BSA2.atbx`.
 4. Hacer doble clic en la herramienta **BSA2** para abrir el diálogo de parámetros.
 
@@ -157,7 +155,7 @@ La herramienta **no requiere variables de entorno** ni archivos de configuració
 
 ## Pruebas
 
-El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas. Se valida con el caso de referencia de Costa Rica. El workflow `docs.yml` comprueba en cada *push* que el sitio de documentación se construya sin errores.
+El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas. El caso de Costa Rica está pensado para validarlo, pero todavía no puede ejecutarse porque faltan los rásters de amenaza. El workflow `docs.yml` comprueba en cada *push* que el sitio de documentación se construya sin errores.
 
 ---
 
@@ -167,13 +165,13 @@ El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas
 
 | Insumo (parámetro) | Formato | Contenido |
 | --- | --- | --- |
-| Red vial (`roads_path`, 0) | Capa de polilíneas | `ID_TRAMO`, `vul_f` (taxonomía de inundación), `vul_eq` (taxonomía sísmica), `rep_cost_k` (costo de reposición por kilómetro), `Longitud` (m), TPDA por tipo de vehículo `T9`–`T15` |
-| Puentes, túneles y drenajes (1–3) | Capas de puntos | `ID_TRAMO` (tramo al que pertenecen), `vul_f`, `vul_eq`, `rep_cost` (USD) |
+| Red vial (`roads_path`, 0) | Capa de polilíneas | `ID_TRAMO`, `vul_f` (taxonomía de inundación), `vul_eq` (taxonomía sísmica), `rep_cost_k` (costo de reposición por kilómetro), TPDA por tipo de vehículo `T9`–`T15` |
+| Puentes, túneles y drenajes (1–3) | Capas de puntos | `ID_TRAMO` (tramo al que pertenecen), `vul_f`, `vul_eq`, `rep_cost` (en la unidad monetaria de la corrida) |
 | Amenazas (4–7) | Varios GeoTIFF por amenaza, uno por periodo de retorno | Tirante (m) para inundación, altura de ola (m) para tsunami y PGA para sismo. El periodo de retorno se toma del **último número del nombre del archivo** (`ri_h_CR_100.tif` → Tr = 100) |
-| Licuefacción (8) | Un GeoTIFF | Susceptibilidad en escala 1–4. Modifica la función de vulnerabilidad sísmica |
+| Licuefacción (8) | Un GeoTIFF | Susceptibilidad en valores de 1 a 5. Modifica la función de vulnerabilidad sísmica |
 | Cambio climático (9) | Capa de polígonos | Campos `TP###S#M` con los periodos de retorno modificados por escenario |
 | Vulnerabilidad (10) | CSV, una fila por curva: `taxonomy,[intensidades],[valores]` | Ejemplo: `FL_RMD_H_TRNP,[0,0.2,0.5,1.5,50],[0,1,2,20,20]`. Ver `ejemplos/costa-rica/Vulnerability/FVU_BSA_V3.csv` (60 curvas) |
-| Costos de operación (11) | CSV `taxonomy,COV,OCU` | Costo de operación vehicular (USD/km) y ocupación promedio para `T9`–`T15`. Ver `ejemplos/costa-rica/Operations/OCO_BSA_CR_V1.csv` |
+| Costos de operación (11) | CSV `taxonomy,COV,OCU` | Costo de operación vehicular por km y ocupación promedio para `T9`–`T15`. Ver `ejemplos/costa-rica/Operations/OCO_BSA_CR_V1.csv` |
 | PIB per cápita por día (12) | Número | Valor del tiempo de las personas usuarias durante la interrupción |
 | Longitud de segmento (13) | Número (m) | Distancia entre los puntos de muestreo sobre la red, por ejemplo 30 m |
 
@@ -191,7 +189,7 @@ Campos principales de las capas de resultados:
 
 | Campo | Descripción |
 | --- | --- |
-| `damage_{amenaza}_{Tr}` y `loss_{amenaza}_{Tr}` | Daño físico y pérdida funcional (USD) por amenaza y periodo de retorno |
+| `damage_{amenaza}_{Tr}` y `loss_{amenaza}_{Tr}` | Daño físico y pérdida funcional por amenaza y periodo de retorno, en la unidad monetaria de los insumos |
 | `DAE_{amenaza}`, `DAE` / `DAE_total` | Daño Anual Esperado por amenaza y total (en la red vial, `DAE_total` suma los componentes) |
 | `PAE_{amenaza}`, `PAE_total` | Pérdida Anual Esperada por interrupción, por amenaza y total |
 | `Priority` | Índice de priorización: `DAE_total + PAE_total` |
@@ -298,8 +296,8 @@ El equipo completo está en la sección [Equipo del proyecto](https://joseafitor
 
 # Información adicional
 
-- **Dashboards de resultados** (ArcGIS Experience): [República Dominicana](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
-- **Herramienta relacionada:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), del mismo equipo DRM del BID, para curvas de excedencia de pérdidas y evaluación de estrategias de gestión financiera del riesgo.
+- **Dashboards de resultados** (ArcGIS Experience, publicados aparte; la herramienta no los genera): [República Dominicana](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
+- **Herramienta relacionada:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), del BID, para curvas de excedencia de pérdidas y evaluación de estrategias de gestión financiera del riesgo.
 - **Origen del repositorio:** consolida `andresabarca-atlas/bsa-docs` y `keom0891/BSA2` y conserva el historial de commits de ambos.
 
 ---

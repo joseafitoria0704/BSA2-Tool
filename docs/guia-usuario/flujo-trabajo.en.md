@@ -82,6 +82,6 @@ Once the run is complete:
 
 1. Explore the result layers (`roads_results_*`, `bridges_results_*`, etc.) in ArcGIS Pro. Symbolize segments using the `Priority` field (= total EAD + total EAL) to visualize the prioritization map.
 2. Verify that EAD, EAL, and Priority values are consistent with the country's context (magnitudes, spatial distribution).
-3. For multi-country analysis, results can be loaded to the IDB dashboard, where risk indicators, exceedance curves, and interactive prioritization rankings are visualized.
+3. The tool does not publish dashboards. Loading results into the IDB dashboard is a separate process that is not part of this repository.
 
 See [Results](resultados.md) for the full description of output fields and how to interpret them.

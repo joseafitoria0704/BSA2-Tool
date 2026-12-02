@@ -1,5 +1,3 @@
-*This digital tool is part of the tool catalog of the **Inter-American Development Bank**. Learn more about the IDB initiative at [https://knowledge.iadb.org/en/code-development](https://knowledge.iadb.org/en/code-development)*
-
 <p align="center"><img src="docs/assets/logo-bid.png" alt="Inter-American Development Bank" height="80"/></p>
 
 <h1 align="center">Blue Spot Analysis 2.0 (BSA 2.0)</h1>
@@ -7,7 +5,7 @@
 <p align="center"><b>Prioritizing transport infrastructure investments based on natural hazard risk</b></p>
 
 ![version](https://img.shields.io/badge/version-0.3.0-blue)
-![ArcGIS Pro](https://img.shields.io/badge/ArcGIS%20Pro-3.2%2B-2C7AC3)
+![ArcGIS Pro](https://img.shields.io/badge/ArcGIS%20Pro-toolbox-2C7AC3)
 ![python](https://img.shields.io/badge/python-arcgispro--py3-3776AB)
 ![docs](https://img.shields.io/badge/docs-MkDocs%20Material-526CFE)
 ![license](https://img.shields.io/badge/license-IDB%20Open%20Source-lightgrey)
@@ -49,21 +47,20 @@ The analysis combines four components:
 
 | Module | What it represents |
 | --- | --- |
-| **Hazard** | Intensity of natural events for several return periods: riverine flooding, pluvial/coastal flooding, earthquake, tsunami and liquefaction, with optional climate change modifiers |
+| **Hazard** | Intensity of natural events for several return periods: riverine flooding, coastal flooding, earthquake, tsunami and liquefaction, with optional climate change modifiers |
 | **Exposure** | Road network and its components (segments, bridges, tunnels and drainage), with replacement costs and traffic |
 | **Vulnerability** | Vulnerability functions (mean damage ratio) by asset taxonomy and hazard type |
 | **Criticality** | Functional importance of each segment, estimated from alternative routes (Dijkstra's algorithm) and vehicle operating costs |
 
-With these components the tool estimates, for each asset:
+With these components the tool computes, for each asset:
 
 - **EAD** (*DAE* in Spanish), Expected Annual Damage: direct physical damage to the infrastructure.
 - **EAL** (*PAE* in Spanish), Expected Annual Loss: economic loss caused by traffic disruption.
-- **PML**, Probable Maximum Loss, associated with a design event.
 - An asset **prioritization index**.
 
-The results feed damage and loss maps, exceedance curves and prioritization rankings, and are published in an online dashboard for decision makers.
+The results are layers in a geodatabase, which can be used to map damage and losses and to rank assets by priority. The methodology also defines the **PML** (Probable Maximum Loss), but **the tool does not compute it**: it is read manually from the `damage_*` and `loss_*` fields of the design return period. The tool does not generate exceedance curve files either (it integrates the curves internally to obtain DAE and PAE) and does not publish dashboards.
 
-BSA 2.0 has been applied in the **Dominican Republic** (reference case), **Costa Rica** and **El Salvador**. The tool is a joint effort of the IDB's **Transport (TSP)**, **Disaster Risk Management (DRM)** and **Climate Change (CCS)** divisions.
+BSA 2.0 has been applied in the **Dominican Republic**, **Costa Rica** and **El Salvador**. The tool is a joint effort of the IDB's **Transport (TSP)**, **Disaster Risk Management (DRM)** and **Climate Change (CCS)** divisions.
 
 This repository brings together:
 
@@ -87,14 +84,14 @@ BSA 2.0 runs entirely from the ArcGIS Pro graphical interface, with no programmi
     | --- | --- | --- |
     | 0 | `roads_path` | Road network (required) |
     | 1–3 | `bridge_path`, `tunnel_path`, `draina_path` | Bridges, tunnels and drainage (optional) |
-    | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Hazard rasters: riverine flood, pluvial/coastal flood, tsunami, earthquake and liquefaction |
+    | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Hazard rasters: riverine flood, coastal flood, tsunami, earthquake and liquefaction |
     | 9 | `mod_tp_poly` | Climate change modifier polygon (optional) |
     | 10 | `vulner_data` | Vulnerability function database, e.g. `FVU_BSA_V3.csv` (required) |
     | 11 | `operat_data` | Vehicle operating cost database, e.g. `OCO_BSA_CR_V1.csv` (optional) |
     | 12 | `gdppca_doub` | GDP per capita per day (optional) |
     | 13 | `road_segme` | Segment length in meters (required) |
 
-6. **Review the results and load them into the dashboard.** The tool creates the layers `roads_results_<date>`, `bridges_results_<date>`, `tunnels_results_<date>` and `drainage_results_<date>` in `BSA2.gdb`, next to the script, with the DAE, PAE and Priority fields. It also saves a run log in `Loc/run_config_<date>.loc`.
+6. **Review the results.** The tool creates the layers `roads_results_<date>`, `bridges_results_<date>`, `tunnels_results_<date>` and `drainage_results_<date>` in `BSA2.gdb`, next to the script, with the DAE, PAE and Priority fields. It also saves a run log in `Loc/run_config_<date>.loc`. Loading them into a dashboard is a separate process that the tool does not perform.
 
 The detailed step-by-step guide is in the **User Guide** section of the [documentation site](#full-documentation). The results dashboards for each country are in **Dashboard → Results by Country**.
 
@@ -107,8 +104,7 @@ The detailed step-by-step guide is in the **User Guide** section of the [documen
 | Component | Version | Notes |
 | --- | --- | --- |
 | Operating system | Windows 10/11 (64-bit) | ArcGIS Pro is not available for macOS or Linux |
-| ArcGIS Pro | 3.2.x or later | Requires an active license (Basic, Standard or Advanced) |
-| Spatial Analyst | ArcGIS Pro extension | Required to sample the hazard rasters |
+| ArcGIS Pro | To be confirmed | Requires an active license. The toolbox was saved with ArcGIS Pro 3.4; the original documentation indicated 3.2.x |
 | Python | `arcgispro-py3` | Included with ArcGIS Pro |
 | Hardware | 16 GB RAM (32 GB recommended) | National analyses with high-resolution rasters are memory-intensive |
 
@@ -122,7 +118,9 @@ The calculation engine only uses packages included in the `arcgispro-py3` enviro
 | [`numpy`](https://numpy.org/) | Numerical computing | BSD-3-Clause |
 | Python standard library (`csv`, `re`, `os`, `heapq`, `ast`, `datetime`, `typing`, `collections`) | Utilities | PSF |
 
-> ⚠️ **Proprietary software dependency.** BSA 2.0 depends on ArcGIS Pro and `arcpy`, which are commercial Esri software. Running it requires a valid ArcGIS Pro license with the Spatial Analyst extension.
+> ⚠️ **Proprietary software dependency.** BSA 2.0 depends on ArcGIS Pro and `arcpy`, which are commercial Esri software. Running it requires a valid ArcGIS Pro license.
+>
+> The script does not use `arcpy.sa` or check out extensions (it reads the rasters with `arcpy.RasterToNumPyArray`). The original documentation asked for the Spatial Analyst extension; whether it is needed could not be verified in ArcGIS Pro.
 
 ## Installing the toolbox
 
@@ -132,7 +130,7 @@ The calculation engine only uses packages included in the `arcgispro-py3` enviro
     git clone https://github.com/joseafitoria0704/BSA2-Tool.git
     ```
 
-2. Open ArcGIS Pro and enable the **Spatial Analyst** extension under **Project → Licensing**.
+2. Open ArcGIS Pro.
 3. In the **Catalog** pane, right-click **Toolboxes → Add Toolbox** and select `toolbox/BSA2.atbx`.
 4. Double-click the **BSA2** tool to open the parameter dialog.
 
@@ -157,7 +155,7 @@ The tool **does not require any environment variables** or additional configurat
 
 ## Tests
 
-The engine depends on `arcpy`, so it has no automated unit tests. It is validated with the Costa Rica reference case. The `docs.yml` workflow checks on every *push* that the documentation site builds without errors.
+The engine depends on `arcpy`, so it has no automated unit tests. The Costa Rica case is meant to validate it, but it cannot be run yet because the hazard rasters are missing. The `docs.yml` workflow checks on every *push* that the documentation site builds without errors.
 
 ---
 
@@ -167,13 +165,13 @@ The engine depends on `arcpy`, so it has no automated unit tests. It is validate
 
 | Input (parameter) | Format | Content |
 | --- | --- | --- |
-| Road network (`roads_path`, 0) | Polyline layer | `ID_TRAMO`, `vul_f` (flood taxonomy), `vul_eq` (seismic taxonomy), `rep_cost_k` (replacement cost per kilometer), `Longitud` (m), traffic by vehicle type `T9`–`T15` |
-| Bridges, tunnels and drainage (1–3) | Point layers | `ID_TRAMO` (segment they belong to), `vul_f`, `vul_eq`, `rep_cost` (USD) |
+| Road network (`roads_path`, 0) | Polyline layer | `ID_TRAMO`, `vul_f` (flood taxonomy), `vul_eq` (seismic taxonomy), `rep_cost_k` (replacement cost per kilometer), traffic by vehicle type `T9`–`T15` |
+| Bridges, tunnels and drainage (1–3) | Point layers | `ID_TRAMO` (segment they belong to), `vul_f`, `vul_eq`, `rep_cost` (in the monetary unit of the run) |
 | Hazards (4–7) | Several GeoTIFFs per hazard, one per return period | Water depth (m) for floods, wave height (m) for tsunami and PGA for earthquake. The return period is read from the **last number in the file name** (`ri_h_CR_100.tif` → RP = 100) |
-| Liquefaction (8) | One GeoTIFF | Susceptibility on a 1–4 scale. Modifies the seismic vulnerability function |
+| Liquefaction (8) | One GeoTIFF | Susceptibility values from 1 to 5. Modifies the seismic vulnerability function |
 | Climate change (9) | Polygon layer | `TP###S#M` fields with the modified return periods per scenario |
 | Vulnerability (10) | CSV, one row per curve: `taxonomy,[intensities],[values]` | Example: `FL_RMD_H_TRNP,[0,0.2,0.5,1.5,50],[0,1,2,20,20]`. See `ejemplos/costa-rica/Vulnerability/FVU_BSA_V3.csv` (60 curves) |
-| Operating costs (11) | CSV `taxonomy,COV,OCU` | Vehicle operating cost (USD/km) and average occupancy for `T9`–`T15`. See `ejemplos/costa-rica/Operations/OCO_BSA_CR_V1.csv` |
+| Operating costs (11) | CSV `taxonomy,COV,OCU` | Vehicle operating cost per km and average occupancy for `T9`–`T15`. See `ejemplos/costa-rica/Operations/OCO_BSA_CR_V1.csv` |
 | GDP per capita per day (12) | Number | Value of users' time during the disruption |
 | Segment length (13) | Number (m) | Spacing of the sampling points along the network, e.g. 30 m |
 
@@ -191,7 +189,7 @@ Main fields of the result layers:
 
 | Field | Description |
 | --- | --- |
-| `damage_{hazard}_{RP}` and `loss_{hazard}_{RP}` | Physical damage and functional loss (USD) per hazard and return period |
+| `damage_{hazard}_{RP}` and `loss_{hazard}_{RP}` | Physical damage and functional loss per hazard and return period, in the monetary unit of the inputs |
 | `DAE_{hazard}`, `DAE` / `DAE_total` | Expected Annual Damage per hazard and total (on the road network, `DAE_total` adds up its components) |
 | `PAE_{hazard}`, `PAE_total` | Expected Annual Loss from disruption, per hazard and total |
 | `Priority` | Prioritization index: `DAE_total + PAE_total` |
@@ -298,8 +296,8 @@ The full team is listed in the [Project team](https://joseafitoria0704.github.io
 
 # Additional information
 
-- **Results dashboards** (ArcGIS Experience): [Dominican Republic](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
-- **Related tool:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), by the same IDB DRM team, for loss exceedance curves and the evaluation of financial risk management strategies.
+- **Results dashboards** (ArcGIS Experience, published separately; the tool does not generate them): [Dominican Republic](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
+- **Related tool:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), by the IDB, for loss exceedance curves and the evaluation of financial risk management strategies.
 - **Repository origin:** it consolidates `andresabarca-atlas/bsa-docs` and `keom0891/BSA2` and keeps the commit history of both.
 
 ---
