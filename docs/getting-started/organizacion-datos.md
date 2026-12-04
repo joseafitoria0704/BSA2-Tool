@@ -71,5 +71,5 @@ Los archivos de costos operativos y PIB per cápita son necesarios para el cálc
 
 - Mantenga todos los rásters de una misma amenaza en la misma subcarpeta para facilitar la selección múltiple en el toolbox.
 - Evite espacios en los nombres de archivos y carpetas.
-- Use nombres descriptivos que incluyan el país y el período de retorno (por ejemplo, `ri_h_CR_100.tif`), tal como lo exige la convención de la herramienta.
+- Use nombres descriptivos que incluyan el país y el período de retorno (por ejemplo, `ri_h_<país>_100.tif`), tal como lo exige la convención de la herramienta.
 - La carpeta `Loc/` (generada automáticamente junto a `BSA2.gdb/`) almacena los archivos `.loc` con la configuración de cada corrida ejecutada. Guárdelos como registro de trazabilidad.

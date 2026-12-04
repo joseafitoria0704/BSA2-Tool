@@ -50,7 +50,7 @@ $$
 
 Use the most up-to-date data available for the region or department of analysis. If only national data exists, repeat that value for the entire territory.
 
-**Example (Costa Rica, 2024):** Annual GDP per capita ≈ USD 16,500 → GDP/day ≈ USD 45.2
+**Example:** Annual GDP per capita of USD 16,500 → GDP/day ≈ USD 45.2
 
 ## Stage 4 — Define segment length
 
@@ -61,8 +61,6 @@ The segment length (`road_segme`) determines every how many meters the tool plac
 | Exploratory analysis or extensive networks (> 10,000 km) | 50–100 m |
 | Standard national-scale analysis | 50 m |
 | High-precision corridor analysis | 10–30 m |
-
-For the Costa Rica case, **30 meters** were used.
 
 ## Stage 5 — Run the BSA2 toolbox
 

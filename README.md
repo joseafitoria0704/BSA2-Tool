@@ -23,23 +23,22 @@
 
 ## Tabla de contenidos
 
-- [Descripción y contexto](#descripción-y-contexto)
-- [Guía de usuario](#guía-de-usuario)
-- [Guía de instalación](#guía-de-instalación)
-- [Archivos de entrada y de salida](#archivos-de-entrada-y-de-salida)
-- [Descripción del motor de cálculo](#descripción-del-motor-de-cálculo)
-- [Estructura del repositorio](#estructura-del-repositorio)
-- [Documentación completa](#documentación-completa)
-- [Cómo contribuir](#cómo-contribuir)
-- [Código de conducta](#código-de-conducta)
-- [Autores](#autores)
-- [Información adicional](#información-adicional)
-- [Licencia](#licencia)
+- [Descripción y contexto](#-descripción-y-contexto)
+- [Guía de usuario](#-guía-de-usuario)
+- [Guía de instalación](#️-guía-de-instalación)
+- [Archivos de entrada y de salida](#-archivos-de-entrada-y-de-salida)
+- [Descripción del motor de cálculo](#-descripción-del-motor-de-cálculo)
+- [Estructura del repositorio](#-estructura-del-repositorio)
+- [Documentación completa](#-documentación-completa)
+- [Cómo contribuir](#-cómo-contribuir)
+- [Autores](#‍-autores)
+- [Información adicional](#ℹ️-información-adicional)
+- [Licencia](#-licencia)
 - [Limitación de responsabilidades](#limitación-de-responsabilidades)
 
 ---
 
-# Descripción y contexto
+# ✨ Descripción y contexto
 
 El **Blue Spot Analysis 2.0 (BSA 2.0)** es una metodología, una herramienta de escritorio y un dashboard de resultados desarrollados por el **Banco Interamericano de Desarrollo (BID)**. Sirven para **priorizar inversiones en infraestructura de transporte** a partir de un análisis simplificado del riesgo ante amenazas naturales, a escala nacional o regional.
 
@@ -65,19 +64,19 @@ El BSA 2.0 ya se aplicó en **República Dominicana**, **Costa Rica** y **El Sal
 Este repositorio reúne en un solo lugar:
 
 1. el **motor de cálculo** (`toolbox/BSA2.py`) y el toolbox de ArcGIS Pro (`toolbox/BSA2.atbx`);
-2. el **caso de referencia de Costa Rica** (`ejemplos/costa-rica/`);
+2. la **base de funciones de vulnerabilidad** (`data/`);
 3. el **sitio de documentación** bilingüe, en español e inglés (`docs/`, MkDocs + Material), publicado en **[https://joseafitoria0704.github.io/BSA2-Tool/](https://joseafitoria0704.github.io/BSA2-Tool/)**.
 
 ---
 
-# Guía de usuario
+# 📖 Guía de usuario
 
 El BSA 2.0 se usa por completo desde la interfaz gráfica de ArcGIS Pro, sin programar. El flujo de trabajo tiene seis etapas:
 
 1. **Recopilar y estandarizar los datos**: capas de exposición, rásters de amenaza por periodo de retorno y bases de vulnerabilidad y de costos (ver [Datos de entrada](https://joseafitoria0704.github.io/BSA2-Tool/guia-usuario/datos-entrada/) en el sitio de documentación).
 2. **Preparar las capas de exposición** con sus atributos requeridos (`ID_TRAMO`, `vul_f`, `vul_eq`, `rep_cost_k`, TPDA `T9`–`T15`, etc.).
 3. **Calcular el PIB per cápita por día** del país.
-4. **Definir la longitud de segmento** de la red vial (por ejemplo, 30 m en el caso de Costa Rica).
+4. **Definir la longitud de segmento** de la red vial (por ejemplo, 30 m).
 5. **Ejecutar el toolbox BSA2** en ArcGIS Pro, con sus 14 parámetros:
 
     | # | Parámetro | Descripción |
@@ -87,17 +86,17 @@ El BSA 2.0 se usa por completo desde la interfaz gráfica de ArcGIS Pro, sin pro
     | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Rásters de amenaza: inundación fluvial, costera, tsunami, sismo y licuefacción |
     | 9 | `mod_tp_poly` | Polígono de modificadores por cambio climático (opcional) |
     | 10 | `vulner_data` | Base de funciones de vulnerabilidad, por ejemplo `FVU_BSA_V3.csv` (obligatorio) |
-    | 11 | `operat_data` | Base de costos de operación vehicular, por ejemplo `OCO_BSA_CR_V1.csv` (opcional) |
+    | 11 | `operat_data` | Base de costos de operación vehicular, CSV `taxonomy,COV,OCU` (opcional) |
     | 12 | `gdppca_doub` | PIB per cápita por día (opcional) |
     | 13 | `road_segme` | Longitud de segmento en metros (obligatorio) |
 
 6. **Revisar los resultados.** La herramienta crea en `BSA2.gdb`, junto al script, las capas `roads_results_<fecha>`, `bridges_results_<fecha>`, `tunnels_results_<fecha>` y `drainage_results_<fecha>`, con los campos DAE, PAE y Priority. También guarda un registro de la corrida en `Loc/run_config_<fecha>.loc`. La carga a un dashboard es un proceso aparte que la herramienta no realiza.
 
-El paso a paso detallado está en la sección **Guía de Usuario** del [sitio de documentación](#documentación-completa). Los dashboards de resultados de cada país están en la sección **Dashboard → Resultados por país**.
+El paso a paso detallado está en la sección **Guía de Usuario** del [sitio de documentación](#-documentación-completa). Los dashboards de resultados de cada país están en la sección **Dashboard → Resultados por país**.
 
 ---
 
-# Guía de instalación
+# ⚙️ Guía de instalación
 
 ## Requisitos del sistema
 
@@ -143,23 +142,13 @@ import arcpy, numpy
 print(arcpy.__version__, numpy.__version__)
 ```
 
-## Variables de entorno
-
-La herramienta **no requiere variables de entorno** ni archivos de configuración adicionales. Todos los insumos se ingresan en el diálogo de parámetros del toolbox.
-
-## Caso de referencia (Costa Rica)
-
-[`ejemplos/costa-rica/`](ejemplos/costa-rica/) es el **ejemplo de referencia del flujo de trabajo**: reúne los insumos (capas de exposición, funciones de vulnerabilidad y costos de operación) y los resultados de una corrida real sobre la red vial de Costa Rica, organizados como recomienda la documentación. Su [README](ejemplos/costa-rica/README.md) explica el flujo etapa por etapa, los 14 parámetros de la corrida y los valores para validar los resultados.
-
-> ⚠️ **El ejemplo está incompleto.** Faltan los 22 rásters de amenaza (inundación fluvial y costera, y sismo), por lo que todavía no puede reproducirse la corrida. Tampoco incluye un proyecto de ArcGIS Pro, y los resultados de referencia tienen limitaciones conocidas (por ejemplo, los componentes no se vinculan con las vías). Todo está detallado en el [README del ejemplo](ejemplos/costa-rica/README.md).
-
 ## Pruebas
 
-El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas. El caso de Costa Rica está pensado para validarlo, pero todavía no puede ejecutarse porque faltan los rásters de amenaza. El workflow `docs.yml` comprueba en cada *push* que el sitio de documentación se construya sin errores.
+El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas. El workflow `docs.yml` comprueba en cada *push* que el sitio de documentación se construya sin errores.
 
 ---
 
-# Archivos de entrada y de salida
+# 📂 Archivos de entrada y de salida
 
 ## Archivos de entrada
 
@@ -167,11 +156,11 @@ El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas
 | --- | --- | --- |
 | Red vial (`roads_path`, 0) | Capa de polilíneas | `ID_TRAMO`, `vul_f` (taxonomía de inundación), `vul_eq` (taxonomía sísmica), `rep_cost_k` (costo de reposición por kilómetro), TPDA por tipo de vehículo `T9`–`T15` |
 | Puentes, túneles y drenajes (1–3) | Capas de puntos | `ID_TRAMO` (tramo al que pertenecen), `vul_f`, `vul_eq`, `rep_cost` (en la unidad monetaria de la corrida) |
-| Amenazas (4–7) | Varios GeoTIFF por amenaza, uno por periodo de retorno | Tirante (m) para inundación, altura de ola (m) para tsunami y PGA para sismo. El periodo de retorno se toma del **último número del nombre del archivo** (`ri_h_CR_100.tif` → Tr = 100) |
+| Amenazas (4–7) | Varios GeoTIFF por amenaza, uno por periodo de retorno | Tirante (m) para inundación, altura de ola (m) para tsunami y PGA para sismo. El periodo de retorno se toma del **último número del nombre del archivo** (`ri_h_<país>_100.tif` → Tr = 100) |
 | Licuefacción (8) | Un GeoTIFF | Susceptibilidad en valores de 1 a 5. Modifica la función de vulnerabilidad sísmica |
 | Cambio climático (9) | Capa de polígonos | Campos `TP###S#M` con los periodos de retorno modificados por escenario |
-| Vulnerabilidad (10) | CSV, una fila por curva: `taxonomy,[intensidades],[valores]` | Ejemplo: `FL_RMD_H_TRNP,[0,0.2,0.5,1.5,50],[0,1,2,20,20]`. Ver `ejemplos/costa-rica/Vulnerability/FVU_BSA_V3.csv` (60 curvas) |
-| Costos de operación (11) | CSV `taxonomy,COV,OCU` | Costo de operación vehicular por km y ocupación promedio para `T9`–`T15`. Ver `ejemplos/costa-rica/Operations/OCO_BSA_CR_V1.csv` |
+| Vulnerabilidad (10) | CSV, una fila por curva: `taxonomy,[intensidades],[valores]` | Ejemplo: `FL_RMD_H_TRNP,[0,0.2,0.5,1.5,50],[0,1,2,20,20]`. Ver `data/FVU_BSA_V3.csv` (60 curvas) |
+| Costos de operación (11) | CSV `taxonomy,COV,OCU` | Costo de operación vehicular por km y ocupación promedio para `T9`–`T15`. |
 | PIB per cápita por día (12) | Número | Valor del tiempo de las personas usuarias durante la interrupción |
 | Longitud de segmento (13) | Número (m) | Distancia entre los puntos de muestreo sobre la red, por ejemplo 30 m |
 
@@ -199,7 +188,7 @@ Los resultados se añaden automáticamente al mapa activo de ArcGIS Pro.
 
 ---
 
-# Descripción del motor de cálculo
+# 📐 Descripción del motor de cálculo
 
 `toolbox/BSA2.py` contiene un solo script con la función `main()` y funciones auxiliares agrupadas por etapa:
 
@@ -213,44 +202,32 @@ Los resultados se añaden automáticamente al mapa activo de ArcGIS Pro.
 | Criticidad | `dijkstra`, `read_taxonomy_csv`, `road_loss_analysis`, `tramo_dlt_from_roads`, `map_component_dlt_by_tramo` | Ruta alterna más corta al cortar cada tramo, costo diario de la interrupción (operación vehicular y tiempo de las personas) y asignación a los componentes |
 | Cambio climático | `parse_tp_fields`, `apply_TRmods`, `compute_mod_totals` | Recalcula el DAE y la PAE con los periodos de retorno modificados de cada escenario |
 
-El orden de `arcpy.GetParameterAsText(0…13)` en `main()` debe coincidir con el de los parámetros de `toolbox/BSA2.atbx`, que además declara 4 salidas derivadas (índices 14–17). La metodología de cada módulo se explica en la sección **Metodología** del sitio de documentación. El historial de versiones está en [CHANGELOG.md](CHANGELOG.md).
+El orden de `arcpy.GetParameterAsText(0…13)` en `main()` debe coincidir con el de los parámetros de `toolbox/BSA2.atbx`, que además declara 4 salidas derivadas (índices 14–17). La metodología de cada módulo se explica en la sección **Metodología** del sitio de documentación.
 
 ---
 
-# Estructura del repositorio
+# 📁 Estructura del repositorio
 
 ```
 /
 ├── toolbox/
 │   ├── BSA2.py               motor de cálculo (toolbox de ArcGIS Pro)
 │   └── BSA2.atbx             definición del toolbox y de sus 14 parámetros
-├── ejemplos/
-│   └── costa-rica/           caso de referencia del flujo de trabajo (ver su README)
-│       ├── Exposure/         capas de exposición (shapefiles)
-│       ├── Hazard/           rásters de amenaza (pendientes)
-│       ├── Vulnerability/    funciones de vulnerabilidad (FVU_BSA_V3.csv)
-│       ├── Operations/       costos de operación vehicular (OCO_BSA_CR_V1.csv)
-│       └── Reference_results/  resultados y parámetros de la corrida de referencia
+├── data/
+│   └── FVU_BSA_V3.csv        funciones de vulnerabilidad
 ├── docs/                     sitio de documentación MkDocs (ES: *.md, EN: *.en.md)
-├── licenses/legacy/          licencia anterior (AM-331-A3)
+├── .github/workflows/        build.yml (SonarQube), docs.yml (sitio)
 ├── mkdocs.yml                configuración del sitio
 ├── requirements-docs.txt     dependencias para construir el sitio
-├── sonar-project.properties  configuración del análisis de calidad de código (SonarQube, requisito del BID)
-├── .github/
-│   ├── workflows/            CI: build.yml (SonarQube), docs.yml (sitio), scorecard.yml (OpenSSF)
-│   ├── ISSUE_TEMPLATE/       plantilla de reporte de problemas (ES/EN)
-│   └── PULL_REQUEST_TEMPLATE.md
-├── .devcontainer/            entorno de desarrollo para la documentación
-├── README-EN.md              README en inglés
-├── CHANGELOG.md              historial de versiones
-├── CONTRIBUTING.md
-├── CODE-OF-CONDUCT.md
+├── sonar-project.properties  configuración del análisis de calidad de código (SonarQube)
+├── README.md
+├── README-EN.md
 └── LICENSE.md
 ```
 
 ---
 
-# Documentación completa
+# 📚 Documentación completa
 
 El sitio de documentación (en `docs/`) es bilingüe y tiene estas secciones:
 
@@ -258,9 +235,9 @@ El sitio de documentación (en `docs/`) es bilingüe y tiene estas secciones:
 | --- | --- |
 | Metodología | Antecedentes, propósito y alcances, conceptos clave, arquitectura, módulos de amenaza, exposición, vulnerabilidad y criticidad, cálculo de riesgo, estructura de datos |
 | Primeros pasos | Requisitos, instalación, organización de datos, interfaz de la herramienta |
-| Guía de Usuario | Flujo de trabajo, datos de entrada, configuración de una corrida, resultados, caso de ejemplo |
+| Guía de Usuario | Flujo de trabajo, datos de entrada, configuración de una corrida, resultados |
 | Dashboard | Descripción general, exploración de métricas, resultados por país |
-| Recursos | Descargas, referencias bibliográficas, preguntas frecuentes |
+| Recursos | Referencias bibliográficas, preguntas frecuentes |
 | Glosario | Conceptos y diccionario de siglas |
 
 **Consulte el sitio en línea: [https://joseafitoria0704.github.io/BSA2-Tool/](https://joseafitoria0704.github.io/BSA2-Tool/)** (versión en inglés: [https://joseafitoria0704.github.io/BSA2-Tool/en/](https://joseafitoria0704.github.io/BSA2-Tool/en/)).
@@ -269,42 +246,83 @@ El workflow `docs.yml` lo compila y publica en GitHub Pages automáticamente en 
 
 ---
 
-# Cómo contribuir
+# 🤝 Cómo contribuir
 
-Las contribuciones son bienvenidas. Haga un *fork*, desarrolle el cambio en una rama y abra un *pull request* que lo documente. Para reportar fallos, abra un *issue* con la versión de ArcGIS Pro, los parámetros usados y el mensaje de error. Las guías de estilo y la terminología obligatoria (DAE / PAE / PML) están en [CONTRIBUTING.md](CONTRIBUTING.md).
-
-# Código de conducta
-
-Este proyecto adopta el [Código de Conducta](CODE-OF-CONDUCT.md) de la iniciativa Código para el Desarrollo del BID, basado en el *Contributor Covenant* 1.4.
+Las contribuciones son bienvenidas. Haga un *fork*, desarrolle el cambio en una rama y abra un *pull request* que lo documente. Para reportar fallos, abra un *issue* con la versión de ArcGIS Pro, los parámetros usados y el mensaje de error. En el código y la documentación, distinga siempre el **DAE** (daño físico) de la **PAE** (pérdida por interrupción).
 
 ---
 
-# Autores
+# 🧑‍🍳 Autores
 
-La metodología y el motor de cálculo del BSA 2.0 los desarrollan las divisiones de **Transporte (TSP)**, **Gestión de Riesgo de Desastres (DRM)** y **Cambio Climático (CCS)** del **Banco Interamericano de Desarrollo**.
+La metodología y el motor de cálculo del BSA 2.0 los desarrollan las divisiones de **Transporte (TSP)**, **Gestión de Riesgo de Desastres (DRM)** y **Cambio Climático (CCS)** del **Banco Interamericano de Desarrollo**. El motor de cálculo es obra de Kenneth Otárola y el sitio de documentación, de Andrés Abarca.
 
-- **Motor de cálculo (`toolbox/BSA2.py`):** Kenneth Otárola. Su historial de versiones proviene del repositorio [keom0891/BSA2](https://github.com/keom0891/BSA2).
-- **Sitio de documentación (`docs/`):** Andrés Abarca. Proviene del repositorio [andresabarca-atlas/bsa-docs](https://github.com/andresabarca-atlas/bsa-docs).
-- **Liderazgo del programa:** Manuel Rodríguez (TSP) y Ginés Suárez (DRM).
-- **Dirección del producto:** María Alejandra Escovar (DRM), Juan Camilo Olaya (TSP) y Kenneth Otárola.
+### Liderazgo y gobernanza estratégica
 
-El equipo completo está en la sección [Equipo del proyecto](https://joseafitoria0704.github.io/BSA2-Tool/#equipo-del-proyecto) del sitio de documentación.
+| Rol | Persona |
+|-----|---------|
+| Patrocinador Ejecutivo TSP — Líder del programa | **Manuel Rodríguez** |
+| Patrocinador Ejecutivo DRM — Líder del programa | **Ginés Suárez** |
+| Asesor operacional TSP | **Gonzalo Rodríguez Valverde** |
+| Asesor científico-económico senior | **Adrien Vogt-Schilb** |
+
+### Dirección del producto BSA 2.0
+
+| Rol | Persona |
+|-----|---------|
+| Coordinación general (DRM) — Dirección operativa | **María Alejandra Escovar** |
+| Líder técnico funcional — SME hidrometeorológico | **Juan Camilo Olaya** |
+| Coordinador técnico — Arquitectura y backend | **Kenneth Otárola** |
+
+### Equipos de ejecución
+
+**Bloque A — Desarrollo técnico y modelación**
+
+| Persona | Rol |
+|---------|-----|
+| **Andrés Abarca** | SME multiamenaza y apoyo técnico en Q/A |
+| **María Carolina Rogelis** | Líder de QA técnico y revisión experta hidrometeorológica |
+| **Walter Cortés** | Líder GIS full-stack y experiencia de usuario |
+| **Roque Rodas** | Líder técnico de modelación de exposición de infraestructura vial |
+| **Joel Deplaen** | Líder metodológico en criticidad, vulnerabilidad social y modelación de redes |
+
+**Bloque B — Investigación, datos y módulos especializados**
+
+| Persona | Rol |
+|---------|-----|
+| **Mariam Peña** | Especialista en investigación aplicada, SIG y módulo de cadenas de valor |
+
+**Bloque C — Adopción, articulación y aplicación en países**
+
+| Persona | País / Rol |
+|---------|-----------|
+| **Benoit Lefevre** | República Dominicana — punto focal y sponsor operativo |
+| **Fernando Quirós** | Costa Rica — especialista sectorial en exposición vial |
+| **José Rodrigo Rendón** | El Salvador — punto focal y sponsor operativo |
+| **Pablo Guerrero** | Trinidad y Tobago — punto focal y sponsor operativo |
+| **Rodrigo Donoso** | Haití — punto focal y sponsor operativo |
+| **Leydis** | Panamá — punto focal |
+
+**Bloque D — Comunicación, difusión y diseño**
+
+| Persona | Rol |
+|---------|-----|
+| **Mónica Gamboa** | Líder de comunicación estratégica y difusión |
+| **Valmore Castillo** | Diseñador UX/UI y comunicación visual |
 
 **Contacto del proyecto:** María Alejandra Escovar (DRM, BID).
 
 ---
 
-# Información adicional
+# ℹ️ Información adicional
 
 - **Dashboards de resultados** (ArcGIS Experience, publicados aparte; la herramienta no los genera): [República Dominicana](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
 - **Herramienta relacionada:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), del BID, para curvas de excedencia de pérdidas y evaluación de estrategias de gestión financiera del riesgo.
-- **Origen del repositorio:** consolida `andresabarca-atlas/bsa-docs` y `keom0891/BSA2` y conserva el historial de commits de ambos.
 
 ---
 
-# Licencia
+# 📑 Licencia
 
-El software se distribuye bajo la **Licencia de Software de Código Abierto del BID** (vigente desde diciembre de 2025). Consulte [LICENSE.md](LICENSE.md). La Documentación de Soporte y Uso está licenciada bajo **Creative Commons CC-BY 4.0**. La licencia anterior del proyecto (AM-331-A3) se conserva en [licenses/legacy/](licenses/legacy/LICENSE_AM-331-A3.md) como referencia histórica.
+El software se distribuye bajo la **Licencia de Software de Código Abierto del BID** (vigente desde diciembre de 2025). Consulte [LICENSE.md](LICENSE.md). La Documentación de Soporte y Uso está licenciada bajo **Creative Commons CC-BY 4.0**.
 
 Copyright © 2026. Banco Interamericano de Desarrollo ("BID"). Uso autorizado.
 
@@ -315,7 +333,6 @@ El BID no será responsable, bajo circunstancia alguna, de daño ni indemnizaci�
 i. Bajo cualquier teoría de responsabilidad, ya sea por contrato, infracción de derechos de propiedad intelectual, negligencia o bajo cualquier otra teoría; y/o
 
 ii. A raíz del uso de la Herramienta Digital, incluyendo, pero sin limitación de potenciales defectos en la Herramienta Digital, o la pérdida o inexactitud de los datos de cualquier tipo. Lo anterior incluye los gastos o daños asociados a fallas de comunicación y/o fallas de funcionamiento de computadoras, vinculados con la utilización de la Herramienta Digital.
-
 
 ## Acknowledgments / Reconocimientos
 

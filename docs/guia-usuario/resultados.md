@@ -116,11 +116,11 @@ Junto con los resultados, la herramienta guarda un archivo de configuración en 
 Ejemplo de contenido de un archivo `.loc`:
 
 ```
-roads_path=crc_RVN_WGS84
-bridge_path=crc_rvn_puentes2
-fl_rive_raw=ri_h_CR_10.tif;ri_h_CR_100.tif;...
-earthqu_raw=EQ_CR_PGA_100.tif;EQ_CR_PGA_475.tif;...
+roads_path=<capa_de_vias>
+bridge_path=<capa_de_puentes>
+fl_rive_raw=ri_h_<país>_10.tif;ri_h_<país>_100.tif;...
+earthqu_raw=EQ_<país>_PGA_100.tif;EQ_<país>_PGA_475.tif;...
 vulner_data=C:\...\FVU_BSA_V3.csv
-gdppca_doub=45249.62
+gdppca_doub=<pib_per_capita_por_dia>
 road_segme=30
 ```

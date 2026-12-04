@@ -50,7 +50,7 @@ $$
 
 Utilice el dato más actualizado disponible para la región o departamento de análisis. Si solo existe el dato nacional, repita ese valor para todo el territorio.
 
-**Ejemplo (Costa Rica, 2024):** PIB per cápita anual ≈ USD 16,500 → PIB/día ≈ USD 45.2
+**Ejemplo:** PIB per cápita anual de USD 16,500 → PIB/día ≈ USD 45.2
 
 ## Etapa 4 — Definir la longitud de segmento
 
@@ -61,8 +61,6 @@ La longitud de segmento (`road_segme`) determina cada cuántos metros la herrami
 | Análisis exploratorio o redes extensas (> 10 000 km) | 50–100 m |
 | Análisis estándar a escala nacional | 50 m |
 | Análisis de corredor de alta precisión | 10–30 m |
-
-Para el caso de Costa Rica se usaron **30 metros**.
 
 ## Etapa 5 — Ejecutar el toolbox BSA2
 

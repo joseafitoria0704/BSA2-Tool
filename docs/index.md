@@ -48,9 +48,9 @@ El **Blue Spot Analysis 2.0 (BSA 2.0)** es una metodología y herramienta desarr
 
     ---
 
-    Referencias bibliográficas, preguntas frecuentes y materiales descargables.
+    Referencias bibliográficas y preguntas frecuentes.
 
-    [:octicons-arrow-right-24: Ver recursos](recursos/index.md)
+    [:octicons-arrow-right-24: Ver recursos](recursos/referencias.md)
 
 -   :material-alphabetical:{ .lg .middle } **Glosario**
 

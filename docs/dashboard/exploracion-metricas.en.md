@@ -10,8 +10,6 @@ The **General View** tab integrates four functional zones in a single screen. Ea
 
 ### Top indicators
 
-<!-- FALTA CAPTURA: barra de indicadores superiores con Length Assessed, EAD Total y EAL Total -->
-
 The horizontal bar at the top of the screen shows three global metrics of the evaluated network:
 
 | Indicator | Spanish name | Description |
@@ -26,8 +24,6 @@ The horizontal bar at the top of the screen shows three global metrics of the ev
 ---
 
 ### "Prioritized Assets" panel (left)
-
-<!-- FALTA CAPTURA: panel de activos priorizados con sub-pestañas Roads, Drainage, Tunnels, Bridges -->
 
 The left panel presents the **ranking of prioritized assets** according to their risk level. It is organized into four sub-tabs by asset type:
 
@@ -49,8 +45,6 @@ Each list item shows:
 
 ### Interactive map (center)
 
-<!-- FALTA CAPTURA: mapa interactivo con activos priorizados y simbología graduada -->
-
 The central map georeferenced the prioritized assets over the territory. Available tools:
 
 | Tool | Function |
@@ -66,8 +60,6 @@ The **graduated symbology** assigns different colors and sizes to assets accordi
 ---
 
 ### "Comparison of EAL vs. EAD" panel (right)
-
-<!-- FALTA CAPTURA: panel derecho con gráfico de anillo por amenaza y resultados de túneles -->
 
 The right panel presents graphic comparisons between the different risk components. It includes:
 
@@ -90,8 +82,6 @@ Specific section for tunnel results, with their EAD legend. Tunnels have particu
 
 ### "Top 5 Highest-Criticality Segments" table (bottom)
 
-<!-- FALTA CAPTURA: tabla inferior con los 5 segmentos de mayor criticidad -->
-
 The table at the bottom of the screen lists the **five segments with the highest criticality** of the entire evaluated network, with the following columns:
 
 | Column | Description |
@@ -109,8 +99,6 @@ This table is a direct input for intervention planning: the segments that appear
 ---
 
 ## Loss Curves tab
-
-<!-- FALTA CAPTURA: pestaña Loss Curves con curva de excedencia de pérdidas -->
 
 The **Loss Curves** tab shows the **Loss Exceedance Curves (LEC)** of the evaluated portfolio. A LEC relates the amount of losses to the annual frequency with which it is expected to exceed that amount.
 

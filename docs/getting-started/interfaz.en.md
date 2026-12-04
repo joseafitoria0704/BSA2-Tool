@@ -1,6 +1,6 @@
 # Tool Interface
 
-When double-clicking on the **BSA2** tool within the toolbox, ArcGIS Pro opens the parameters dialog. This page describes each parameter, its data type, whether it is required or optional, and example values from the Costa Rica case.
+When double-clicking on the **BSA2** tool within the toolbox, ArcGIS Pro opens the parameters dialog. This page describes each parameter, its data type, whether it is required or optional.
 
 ## Parameters diagram
 
@@ -72,13 +72,9 @@ Each hazard accepts **multiple rasters** (one per return period). In the ArcGIS 
 
 GeoTIFF rasters with water depth (in meters) for each fluvial flooding Tr.
 
-**Example (Costa Rica):** `ri_h_CR_10.tif; ri_h_CR_20.tif; ri_h_CR_50.tif; ri_h_CR_75.tif; ri_h_CR_100.tif; ri_h_CR_200.tif; ri_h_CR_500.tif`
-
 ### (5) Pluvial/coastal flooding — `fl_coas_raw`
 
 GeoTIFF rasters for pluvial or coastal flooding, also in meters.
-
-**Example (Costa Rica):** `c_h_CR_1.tif; c_h_CR_2.tif; c_h_CR_5.tif; c_h_CR_10.tif; c_h_CR_25.tif; c_h_CR_50.tif; c_h_CR_100.tif; c_h_CR_250.tif; c_h_CR_500.tif; c_h_CR_1000.tif`
 
 ### (6) Tsunami — `ts_coas_raw`
 
@@ -87,8 +83,6 @@ Rasters with wave height (in meters) by Tr.
 ### (7) Earthquake — `earthqu_raw`
 
 Rasters with Peak Ground Acceleration (PGA) for each Tr.
-
-**Example (Costa Rica):** `EQ_CR_PGA_100.tif; EQ_CR_PGA_225.tif; EQ_CR_PGA_475.tif; EQ_CR_PGA_2475.tif; EQ_CR_PGA_4975.tif`
 
 ### (8) Liquefaction — `liquefa_raw` *(optional)*
 
@@ -126,8 +120,6 @@ CSV with operating costs and average occupancy by vehicle taxonomy (T9–T15). R
 
 Scalar value of the country's daily GDP per capita, expressed in USD. Used to value travel time lost by users during road service interruption.
 
-**Example (Costa Rica):** `45249.62` (monetary unit to be confirmed; see [Case Study](../guia-usuario/caso-ejemplo.md#known-limitations))
-
 !!! tip "Calculating GDP per capita per day"
     If only the annual GDP per capita is available, divide it by 365 to get the daily value (e.g., USD 16,500/year ÷ 365 ≈ USD 45.2/day). Confirm the unit with the project team before entering the value.
 
@@ -142,8 +134,6 @@ Length in meters of the sampling points the tool generates along the road networ
 | **10–30 m** | High resolution; longer processing time. Recommended for critical corridors. |
 | **50 m** | Standard resolution for national analyses. |
 | **100 m** | Low resolution; fast processing. For testing or very extensive networks only. |
-
-**Example (Costa Rica):** `30`
 
 !!! warning "Resolution vs. computation time"
     For national networks with thousands of kilometers, a 10 m segmentation may require several hours of processing. It is recommended to start with 50 m and adjust based on available resources.

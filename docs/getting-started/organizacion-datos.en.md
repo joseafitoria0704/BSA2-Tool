@@ -71,5 +71,5 @@ The operating cost and GDP per capita files are needed for EAL calculation (func
 
 - Keep all rasters of the same hazard in the same subfolder to facilitate multiple selection in the toolbox.
 - Avoid spaces in file and folder names.
-- Use descriptive names that include the country and return period (e.g., `ri_h_CR_100.tif`), as required by the tool's naming convention.
+- Use descriptive names that include the country and return period (e.g., `ri_h_<country>_100.tif`), as required by the tool's naming convention.
 - The `Loc/` folder (auto-generated alongside `BSA2.gdb/`) stores `.loc` files with the configuration of each executed run. Keep them as traceability records.

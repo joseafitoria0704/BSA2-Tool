@@ -14,8 +14,6 @@ The BSA 2.0 distribution follows a progressive release scheme:
 | **Beta — controlled distribution** | Coming soon | Access for selected government units and technical partners under a use agreement with the IDB. |
 | **Stable version** | Future | Available to the technical public under the IDB Open-Source Software License. |
 
-<!-- COMPLETAR: enlace de descarga (a futuro) -->
-
 !!! note "Current access"
     During the Alpha stage, the toolbox is distributed directly through the project team. To request access, contact **María Alejandra Escovar** (MARIAESC@IADB.ORG).
 

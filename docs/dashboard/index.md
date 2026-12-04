@@ -5,8 +5,6 @@ El **Dashboard BSA 2.0** es la interfaz en línea que permite visualizar, explor
 !!! warning "El dashboard no es una salida de la herramienta"
     `BSA2.py` genera capas en una geodatabase. Los dashboards se construyen y publican aparte en ArcGIS Online; este repositorio no incluye el código ni los archivos para generarlos.
 
-<!-- FALTA CAPTURA: vista general del dashboard (pantalla completa con ambas pestañas visibles) -->
-
 !!! info "Un dashboard por país"
     Cada país implementado tiene su propio dashboard con sus resultados específicos. Los valores monetarios se expresan en la **moneda local** de cada país (por ejemplo, pesos dominicanos — DOP — en el caso de República Dominicana). Consulte la sección [Resultados por país](resultados-paises.md) para acceder a cada dashboard.
 

@@ -128,11 +128,11 @@ li_{país}.tif
 
 | Archivo | Interpretación |
 |---------|---------------|
-| `ri_h_CR_100.tif` | Inundación fluvial, histórico, Costa Rica, Tr = 100 años |
+| `ri_h_DO_100.tif` | Inundación fluvial, histórico, Rep. Dom., Tr = 100 años |
 | `pl_cc_rcp85_2080_DO_25.tif` | Inundación pluvial, cambio climático RCP8.5 año 2080, Rep. Dom., Tr = 25 años |
-| `eq_CR_PGA_475.tif` | Sismo, Costa Rica, PGA, Tr = 475 años |
+| `eq_DO_PGA_475.tif` | Sismo, Rep. Dom., PGA, Tr = 475 años |
 | `ts_DO_1500.tif` | Tsunami, Rep. Dom., Tr = 1500 años |
-| `li_CR.tif` | Licuefacción, Costa Rica (sin Tr) |
+| `li_DO.tif` | Licuefacción, Rep. Dom. (sin Tr) |
 
 - **Formato:** GeoTIFF (`.tif`)
 - **Fuente:** Fuentes oficiales nacionales, plataformas multilaterales (p. ej. AIGHF, GloFAS, USGS ShakeMap)

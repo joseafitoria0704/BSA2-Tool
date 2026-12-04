@@ -1,6 +1,6 @@
 # Interfaz de la herramienta
 
-Al hacer doble clic en la herramienta **BSA2** dentro del toolbox, ArcGIS Pro abre el diálogo de parámetros. Esta página describe cada parámetro, su tipo de dato, si es obligatorio u opcional, y los valores de ejemplo del caso de Costa Rica.
+Al hacer doble clic en la herramienta **BSA2** dentro del toolbox, ArcGIS Pro abre el diálogo de parámetros. Esta página describe cada parámetro, su tipo de dato, si es obligatorio u opcional.
 
 ## Diagrama de parámetros
 
@@ -72,13 +72,9 @@ Cada amenaza acepta **múltiples rásters** (uno por período de retorno). En el
 
 Rásters GeoTIFF con tirante hídrico (en metros) para cada Tr de inundación fluvial.
 
-**Ejemplo (Costa Rica):** `ri_h_CR_10.tif; ri_h_CR_20.tif; ri_h_CR_50.tif; ri_h_CR_75.tif; ri_h_CR_100.tif; ri_h_CR_200.tif; ri_h_CR_500.tif`
-
 ### (5) Inundación pluvial/costera — `fl_coas_raw`
 
 Rásters GeoTIFF de inundación pluvial o costera, también en metros.
-
-**Ejemplo (Costa Rica):** `c_h_CR_1.tif; c_h_CR_2.tif; c_h_CR_5.tif; c_h_CR_10.tif; c_h_CR_25.tif; c_h_CR_50.tif; c_h_CR_100.tif; c_h_CR_250.tif; c_h_CR_500.tif; c_h_CR_1000.tif`
 
 ### (6) Tsunami — `ts_coas_raw`
 
@@ -87,8 +83,6 @@ Rásters con altura de ola (en metros) por Tr.
 ### (7) Sismo — `earthqu_raw`
 
 Rásters con Aceleración Pico del Suelo (PGA) para cada Tr.
-
-**Ejemplo (Costa Rica):** `EQ_CR_PGA_100.tif; EQ_CR_PGA_225.tif; EQ_CR_PGA_475.tif; EQ_CR_PGA_2475.tif; EQ_CR_PGA_4975.tif`
 
 ### (8) Licuefacción — `liquefa_raw` *(opcional)*
 
@@ -126,8 +120,6 @@ CSV con los costos operativos y la ocupación promedio por taxonomía de vehícu
 
 Valor escalar del Producto Interno Bruto per cápita diario del país, expresado en USD. Se usa para valorar el tiempo de viaje perdido por usuarios durante la interrupción del servicio vial.
 
-**Ejemplo (Costa Rica):** `45249.62` (unidad monetaria por confirmar; ver [Caso de ejemplo](../guia-usuario/caso-ejemplo.md#limitaciones-conocidas))
-
 !!! tip "Cálculo del PIB per cápita por día"
     Si solo se dispone del PIB per cápita anual, divídalo entre 365 para obtener el valor diario (p. ej., USD 16,500/año ÷ 365 ≈ USD 45.2/día). Confirme la unidad con el equipo de proyecto antes de ingresar el valor.
 
@@ -142,8 +134,6 @@ Longitud en metros de los puntos de muestreo que la herramienta genera a lo larg
 | **10–30 m** | Alta resolución; mayor tiempo de procesamiento. Recomendado para corredores críticos. |
 | **50 m** | Resolución estándar para análisis nacionales. |
 | **100 m** | Baja resolución; procesamiento rápido. Solo para pruebas o redes muy extensas. |
-
-**Ejemplo (Costa Rica):** `30`
 
 !!! warning "Resolución vs. tiempo de cómputo"
     Para redes nacionales con miles de kilómetros, una segmentación de 10 m puede requerir varias horas de procesamiento. Se recomienda comenzar con 50 m y ajustar según los recursos disponibles.

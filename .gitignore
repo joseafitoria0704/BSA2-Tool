@@ -222,8 +222,7 @@ Thumbs.db
 # Caché de MkDocs Material
 .cache/
 
-# Geodatabases y archivos temporales de ArcGIS Pro (los datos del caso de
-# referencia se distribuyen dentro de ejemplos/costa-rica/BSA2_CostaRica.zip)
+# Geodatabases y archivos temporales de ArcGIS Pro
 *.gdb/
 *.lock
 .backups/

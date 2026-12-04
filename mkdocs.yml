@@ -74,7 +74,6 @@ plugins:
             Datos de entrada: Input Data
             Configuración de una corrida: Configuring a Run
             Resultados: Results
-            Caso de ejemplo: Case Study
             Dashboard: Dashboard
             Exploración de métricas: Metrics Exploration
             Resultados por país: Results by Country
@@ -141,13 +140,11 @@ nav:
       - Datos de entrada: guia-usuario/datos-entrada.md
       - Configuración de una corrida: guia-usuario/configuracion-corrida.md
       - Resultados: guia-usuario/resultados.md
-      - Caso de ejemplo: guia-usuario/caso-ejemplo.md
   - Dashboard:
       - dashboard/index.md
       - Exploración de métricas: dashboard/exploracion-metricas.md
       - Resultados por país: dashboard/resultados-paises.md
   - Recursos:
-      - recursos/index.md
       - Referencias: recursos/referencias.md
       - Preguntas frecuentes: recursos/faq.md
   - Glosario:

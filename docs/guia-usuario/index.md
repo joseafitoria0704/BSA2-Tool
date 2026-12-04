@@ -23,7 +23,6 @@ El BSA 2.0 transforma datos geoespaciales crudos en un ranking de tramos viales 
 | [Datos de entrada](datos-entrada.md) | Descripción completa de cada capa de entrada: formato, atributos, obligatoriedad y convención de nombres. |
 | [Configuración de una corrida](configuracion-corrida.md) | Cómo asignar parámetros en el toolbox, elegir la longitud de segmento y definir los parámetros económicos. |
 | [Resultados](resultados.md) | Descripción de las capas de salida, sus campos y cómo interpretar DAE, PAE y Priority para la priorización. |
-| [Caso de ejemplo — Costa Rica](caso-ejemplo.md) | Ejemplo completo con los datos del caso de referencia de Costa Rica. |
 
 !!! tip "Punto de partida sugerido"
     Si es la primera vez que usa el BSA 2.0, lea primero el [Flujo de trabajo](flujo-trabajo.md) para tener una visión global del proceso, luego revise [Datos de entrada](datos-entrada.md) para validar que sus insumos cumplen el formato requerido.

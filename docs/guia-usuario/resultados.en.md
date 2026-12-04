@@ -116,11 +116,11 @@ Along with results, the tool saves a configuration file in `Loc/run_config_<time
 Example content of a `.loc` file:
 
 ```
-roads_path=crc_RVN_WGS84
-bridge_path=crc_rvn_puentes2
-fl_rive_raw=ri_h_CR_10.tif;ri_h_CR_100.tif;...
-earthqu_raw=EQ_CR_PGA_100.tif;EQ_CR_PGA_475.tif;...
+roads_path=<roads_layer>
+bridge_path=<bridges_layer>
+fl_rive_raw=ri_h_<country>_10.tif;ri_h_<country>_100.tif;...
+earthqu_raw=EQ_<country>_PGA_100.tif;EQ_<country>_PGA_475.tif;...
 vulner_data=C:\...\FVU_BSA_V3.csv
-gdppca_doub=45249.62
+gdppca_doub=<gdp_per_capita_per_day>
 road_segme=30
 ```

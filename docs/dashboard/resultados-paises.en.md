@@ -11,21 +11,15 @@ BSA 2.0 has been implemented in three countries in Latin America and the Caribbe
 
 **BSA 2.0 development reference case.**
 
-<!-- FALTA CAPTURA: pantalla principal del dashboard de República Dominicana (General View) -->
-
 The implementation in the Dominican Republic was the first production deployment of BSA 2.0. It includes evaluation of the national road network against fluvial flooding, coastal flooding, tsunami, and earthquake hazards. Monetary values are expressed in **Dominican pesos (DOP)**.
 
 [:material-open-in-new: Open Dominican Republic dashboard](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0){ .md-button .md-button--primary target="_blank" }
-
-<!-- FALTA CAPTURA: pestaña Loss Curves del dashboard de República Dominicana -->
 
 ---
 
 ## Costa Rica
 
 **Preliminary implementation.**
-
-<!-- FALTA CAPTURA: pantalla principal del dashboard de Costa Rica (General View) -->
 
 The implementation in Costa Rica applies the BSA 2.0 methodology to the Costa Rican road network, with emphasis on flooding and earthquake hazards. Monetary values are expressed in **Costa Rican colones (CRC)**.
 
@@ -36,8 +30,6 @@ The implementation in Costa Rica applies the BSA 2.0 methodology to the Costa Ri
 ## El Salvador
 
 **Preliminary implementation.**
-
-<!-- FALTA CAPTURA: pantalla principal del dashboard de El Salvador (General View) -->
 
 The implementation in El Salvador analyzes the national road network with emphasis on seismic and hydrological hazards. Monetary values are expressed in **US dollars (USD)**.
 

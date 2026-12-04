@@ -10,8 +10,6 @@ La pestaña **General View** integra cuatro zonas funcionales en una sola pantal
 
 ### Indicadores superiores
 
-<!-- FALTA CAPTURA: barra de indicadores superiores con Length Assessed, EAD Total y EAL Total -->
-
 La barra horizontal en la parte superior de la pantalla muestra tres métricas globales de la red evaluada:
 
 | Indicador | Nombre en español | Descripción |
@@ -26,8 +24,6 @@ La barra horizontal en la parte superior de la pantalla muestra tres métricas g
 ---
 
 ### Panel "Prioritized Assets" (izquierda)
-
-<!-- FALTA CAPTURA: panel de activos priorizados con sub-pestañas Roads, Drainage, Tunnels, Bridges -->
 
 El panel izquierdo presenta el **ranking de activos priorizados** según su nivel de riesgo. Se organiza en cuatro sub-pestañas por tipo de activo:
 
@@ -49,8 +45,6 @@ Cada elemento de la lista muestra:
 
 ### Mapa interactivo (centro)
 
-<!-- FALTA CAPTURA: mapa interactivo con activos priorizados y simbología graduada -->
-
 El mapa central georreferencia los activos priorizados sobre el territorio. Funciones disponibles:
 
 | Herramienta | Función |
@@ -66,8 +60,6 @@ La **simbología graduada** asigna colores y tamaños distintos a los activos se
 ---
 
 ### Panel "Comparison of EAL vs. EAD" (derecha)
-
-<!-- FALTA CAPTURA: panel derecho con gráfico de anillo por amenaza y resultados de túneles -->
 
 El panel derecho presenta comparaciones gráficas entre los distintos componentes del riesgo. Incluye:
 
@@ -90,8 +82,6 @@ Sección específica para los resultados de túneles, con su leyenda de DAE. Los
 
 ### Tabla "Top 5 Highest-Criticality Segments" (inferior)
 
-<!-- FALTA CAPTURA: tabla inferior con los 5 segmentos de mayor criticidad -->
-
 La tabla en la parte inferior de la pantalla lista los **cinco segmentos con mayor criticidad** de toda la red evaluada, con las siguientes columnas:
 
 | Columna | Descripción |
@@ -109,8 +99,6 @@ Esta tabla es un insumo directo para la planificación de intervenciones: los se
 ---
 
 ## Pestaña Loss Curves
-
-<!-- FALTA CAPTURA: pestaña Loss Curves con curva de excedencia de pérdidas -->
 
 La pestaña **Loss Curves** muestra las **curvas de excedencia de pérdidas (CEP)** del portafolio evaluado. Una CEP relaciona el monto de las pérdidas con la frecuencia anual con que se espera superar ese monto.
 
