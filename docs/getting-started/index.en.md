@@ -4,19 +4,6 @@ BSA 2.0 is a desktop tool that runs within **ArcGIS Pro** as a *geoprocessing to
 
 This section describes everything needed before the first run.
 
-## Access phases
-
-The BSA 2.0 distribution follows a progressive release scheme:
-
-| Phase | Status | Description |
-|-------|--------|-------------|
-| **Internal Alpha** | Active | Available exclusively to the IDB technical team and direct project consultants. Access by direct coordination with the team. |
-| **Beta — controlled distribution** | Coming soon | Access for selected government units and technical partners under a use agreement with the IDB. |
-| **Stable version** | Future | Available to the technical public under the IDB Open-Source Software License. |
-
-!!! note "Current access"
-    During the Alpha stage, the toolbox is distributed directly through the project team. To request access, contact **María Alejandra Escovar** (MARIAESC@IADB.ORG).
-
 ## Contents of this section
 
 | Page | What you will find |
