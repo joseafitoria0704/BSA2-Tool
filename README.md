@@ -1,50 +1,18 @@
-<p align="center"><img src="docs/assets/logo-bid.png" alt="Banco Interamericano de Desarrollo" height="80"/></p>
+# BSA 2.0: priorización de inversiones en infraestructura de transporte ante amenazas naturales
 
-<h1 align="center">Blue Spot Analysis 2.0 (BSA 2.0)</h1>
+La herramienta **BSA 2.0** (*Blue Spot Analysis*) es desarrollada por el **Banco Interamericano de Desarrollo (BID)** con el propósito de **priorizar inversiones en infraestructura de transporte** a partir de un análisis simplificado del riesgo ante amenazas naturales, a escala nacional o regional. Se ejecuta como un toolbox de ArcGIS Pro que calcula, sobre una red vial y sus componentes, el daño físico y la pérdida por interrupción del tránsito.
 
-<p align="center"><b>Priorización de inversiones en infraestructura de transporte a partir del riesgo ante amenazas naturales</b></p>
+El **BSA 2.0** está disponible en este repositorio. La metodología, la instalación y la guía de usuario se explican en el [sitio de documentación](https://joseafitoria0704.github.io/BSA2-Tool/). Versión en inglés de este archivo: [README-EN.md](README-EN.md).
 
 ![version](https://img.shields.io/badge/version-0.3.0-blue)
-![ArcGIS Pro](https://img.shields.io/badge/ArcGIS%20Pro-toolbox-2C7AC3)
-![python](https://img.shields.io/badge/python-arcgispro--py3-3776AB)
-![docs](https://img.shields.io/badge/docs-MkDocs%20Material-526CFE)
-![license](https://img.shields.io/badge/license-IDB%20Open%20Source-lightgrey)
-<!-- Badge de SonarQube Cloud (solicitado por Código para el Desarrollo); se activa al configurar el proyecto en EL-BID:
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=EL-BID_BSA2-Tool&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=EL-BID_BSA2-Tool)
--->
-
-**Español** | [English](README-EN.md)
-
-<p align="center"><a href="https://joseafitoria0704.github.io/BSA2-Tool/"><img src="https://img.shields.io/badge/Documentaci%C3%B3n%20en%20l%C3%ADnea-Abrir%20el%20sitio-0B5394?style=for-the-badge" alt="Abrir la documentación en línea"/></a></p>
-
-> 📘 **Documentación completa en línea:** [https://joseafitoria0704.github.io/BSA2-Tool/](https://joseafitoria0704.github.io/BSA2-Tool/) — metodología, instalación, guía de usuario, dashboard y glosario.
 
 ---
 
-## Tabla de contenidos
-
-- [Descripción y contexto](#-descripción-y-contexto)
-- [Guía de usuario](#-guía-de-usuario)
-- [Guía de instalación](#️-guía-de-instalación)
-- [Archivos de entrada y de salida](#-archivos-de-entrada-y-de-salida)
-- [Descripción del motor de cálculo](#-descripción-del-motor-de-cálculo)
-- [Estructura del repositorio](#-estructura-del-repositorio)
-- [Documentación completa](#-documentación-completa)
-- [Cómo contribuir](#-cómo-contribuir)
-- [Autores](#‍-autores)
-- [Información adicional](#ℹ️-información-adicional)
-- [Licencia](#-licencia)
-- [Limitación de responsabilidades](#limitación-de-responsabilidades)
-
----
-
-# ✨ Descripción y contexto
-
-El **Blue Spot Analysis 2.0 (BSA 2.0)** es una metodología, una herramienta de escritorio y un dashboard de resultados desarrollados por el **Banco Interamericano de Desarrollo (BID)**. Sirven para **priorizar inversiones en infraestructura de transporte** a partir de un análisis simplificado del riesgo ante amenazas naturales, a escala nacional o regional.
+# ✨ Descripción
 
 El análisis combina cuatro componentes:
 
-| Módulo | Qué representa |
+| Componente | Qué representa |
 | --- | --- |
 | **Amenaza** | Intensidad de los eventos naturales para varios periodos de retorno: inundación fluvial, inundación costera, sismo, tsunami y licuefacción, con modificadores opcionales por cambio climático |
 | **Exposición** | Red vial y sus componentes (tramos, puentes, túneles y drenajes), con costos de reposición y tránsito |
@@ -61,55 +29,43 @@ Los resultados son capas en una geodatabase, con las que se pueden mapear los da
 
 El BSA 2.0 ya se aplicó en **República Dominicana**, **Costa Rica** y **El Salvador**. La herramienta es fruto del trabajo conjunto de las divisiones de **Transporte (TSP)**, **Gestión de Riesgo de Desastres (DRM)** y **Cambio Climático (CCS)** del BID.
 
-Este repositorio reúne en un solo lugar:
+## Módulos
 
-1. el **motor de cálculo** (`toolbox/BSA2.py`) y el toolbox de ArcGIS Pro (`toolbox/BSA2.atbx`);
-2. la **base de funciones de vulnerabilidad** (`data/`);
-3. el **sitio de documentación** bilingüe, en español e inglés (`docs/`, MkDocs + Material), publicado en **[https://joseafitoria0704.github.io/BSA2-Tool/](https://joseafitoria0704.github.io/BSA2-Tool/)**.
-
----
-
-# 📖 Guía de usuario
-
-El BSA 2.0 se usa por completo desde la interfaz gráfica de ArcGIS Pro, sin programar. El flujo de trabajo tiene seis etapas:
-
-1. **Recopilar y estandarizar los datos**: capas de exposición, rásters de amenaza por periodo de retorno y bases de vulnerabilidad y de costos (ver [Datos de entrada](https://joseafitoria0704.github.io/BSA2-Tool/guia-usuario/datos-entrada/) en el sitio de documentación).
-2. **Preparar las capas de exposición** con sus atributos requeridos (`ID_TRAMO`, `vul_f`, `vul_eq`, `rep_cost_k`, TPDA `T9`–`T15`, etc.).
-3. **Calcular el PIB per cápita por día** del país.
-4. **Definir la longitud de segmento** de la red vial (por ejemplo, 30 m).
-5. **Ejecutar el toolbox BSA2** en ArcGIS Pro, con sus 14 parámetros:
-
-    | # | Parámetro | Descripción |
-    | --- | --- | --- |
-    | 0 | `roads_path` | Red vial (obligatorio) |
-    | 1–3 | `bridge_path`, `tunnel_path`, `draina_path` | Puentes, túneles y drenajes (opcionales) |
-    | 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Rásters de amenaza: inundación fluvial, costera, tsunami, sismo y licuefacción |
-    | 9 | `mod_tp_poly` | Polígono de modificadores por cambio climático (opcional) |
-    | 10 | `vulner_data` | Base de funciones de vulnerabilidad, por ejemplo `FVU_BSA_V3.csv` (obligatorio) |
-    | 11 | `operat_data` | Base de costos de operación vehicular, CSV `taxonomy,COV,OCU` (opcional) |
-    | 12 | `gdppca_doub` | PIB per cápita por día (opcional) |
-    | 13 | `road_segme` | Longitud de segmento en metros (obligatorio) |
-
-6. **Revisar los resultados.** La herramienta crea en `BSA2.gdb`, junto al script, las capas `roads_results_<fecha>`, `bridges_results_<fecha>`, `tunnels_results_<fecha>` y `drainage_results_<fecha>`, con los campos DAE, PAE y Priority. También guarda un registro de la corrida en `Loc/run_config_<fecha>.loc`. La carga a un dashboard es un proceso aparte que la herramienta no realiza.
-
-El paso a paso detallado está en la sección **Guía de Usuario** del [sitio de documentación](#-documentación-completa). Los dashboards de resultados de cada país están en la sección **Dashboard → Resultados por país**.
+| Módulo | Descripción |
+| --- | --- |
+| `toolbox/BSA2.py` | Motor de cálculo (script de ArcGIS Pro) |
+| `toolbox/BSA2.atbx` | Toolbox que define los parámetros y enlaza el script |
+| `data/FVU_BSA_V3.csv` | Funciones de vulnerabilidad |
 
 ---
 
-# ⚙️ Guía de instalación
+# 📁 Estructura del repositorio
 
-## Requisitos del sistema
+```
+/
+├── toolbox/
+│   ├── BSA2.py               motor de cálculo
+│   └── BSA2.atbx             definición del toolbox y de sus 14 parámetros
+├── data/
+│   └── FVU_BSA_V3.csv        funciones de vulnerabilidad
+├── docs/                     sitio de documentación (ES: *.md, EN: *.en.md)
+├── .github/workflows/        build.yml (SonarQube), docs.yml (sitio)
+├── mkdocs.yml                configuración del sitio
+├── requirements-docs.txt     dependencias para construir el sitio
+├── sonar-project.properties  análisis de calidad de código (SonarQube)
+├── README.md
+├── README-EN.md
+└── LICENSE.md
+```
 
-| Componente | Versión | Notas |
-| --- | --- | --- |
-| Sistema operativo | Windows 10/11 (64 bits) | ArcGIS Pro no está disponible para macOS ni Linux |
-| ArcGIS Pro | Por confirmar | Requiere licencia activa. El toolbox se guardó con ArcGIS Pro 3.4; la documentación original indicaba 3.2.x |
-| Python | `arcgispro-py3` | Incluido con ArcGIS Pro |
-| Hardware (orientativo) | 16 GB de RAM (se recomiendan 32 GB) | Valores de la documentación original, no verificados |
+---
 
-## Dependencias
+# ⚙️ Prerrequisitos
 
-El motor de cálculo usa solo paquetes incluidos en el entorno `arcgispro-py3`:
+- Windows 10/11 (64 bits).
+- ArcGIS Pro con licencia activa, que incluye el entorno de Python `arcgispro-py3`. El toolbox `BSA2.atbx` se guardó con ArcGIS Pro 3.4.
+
+El script usa los siguientes paquetes, incluidos en ese entorno:
 
 | Dependencia | Uso | Licencia |
 | --- | --- | --- |
@@ -117,38 +73,44 @@ El motor de cálculo usa solo paquetes incluidos en el entorno `arcgispro-py3`:
 | [`numpy`](https://numpy.org/) | Cálculo numérico | BSD-3-Clause |
 | Biblioteca estándar de Python (`csv`, `re`, `os`, `heapq`, `ast`, `datetime`, `typing`, `collections`) | Utilidades | PSF |
 
-> ⚠️ **Dependencia de software propietario.** El BSA 2.0 depende de ArcGIS Pro y `arcpy`, que son software comercial de Esri. Su ejecución requiere una licencia válida de ArcGIS Pro.
->
-> El script no usa `arcpy.sa` ni activa extensiones (lee los rásters con `arcpy.RasterToNumPyArray`). La documentación original pedía la extensión Spatial Analyst; no se ha podido comprobar en ArcGIS Pro si es necesaria.
+ArcGIS Pro y `arcpy` son software propietario de Esri. El script no usa `arcpy.sa` ni activa extensiones de ArcGIS.
 
-## Instalación del toolbox
+Instalación:
 
-1. Clonar o descargar este repositorio:
-
-    ```bash
-    git clone https://github.com/joseafitoria0704/BSA2-Tool.git
-    ```
-
-2. Abrir ArcGIS Pro.
-3. En el panel **Catalog**, hacer clic derecho en **Toolboxes → Add Toolbox** y seleccionar `toolbox/BSA2.atbx`.
-4. Hacer doble clic en la herramienta **BSA2** para abrir el diálogo de parámetros.
-
-> `BSA2.atbx` enlaza el script `BSA2.py` por ruta relativa, así que ambos archivos deben quedar en la misma carpeta.
-
-Para comprobar el entorno, ejecute lo siguiente en la ventana de Python de ArcGIS Pro:
-
-```python
-import arcpy, numpy
-print(arcpy.__version__, numpy.__version__)
+```bash
+git clone https://github.com/joseafitoria0704/BSA2-Tool.git
 ```
 
-## Pruebas
-
-El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas. El workflow `docs.yml` comprueba en cada *push* que el sitio de documentación se construya sin errores.
+En ArcGIS Pro, en el panel **Catalog**, haga clic derecho en **Toolboxes → Add Toolbox** y seleccione `toolbox/BSA2.atbx`. `BSA2.atbx` enlaza el script `BSA2.py` por ruta relativa, así que ambos archivos deben quedar en la misma carpeta.
 
 ---
 
-# 📂 Archivos de entrada y de salida
+# 🚀 Uso
+
+1. Preparar las capas de exposición con sus atributos, los rásters de amenaza por periodo de retorno y las bases de vulnerabilidad y de costos.
+2. Abrir la herramienta **BSA2** del toolbox y completar sus parámetros:
+
+| # | Parámetro | Descripción |
+| --- | --- | --- |
+| 0 | `roads_path` | Red vial (obligatorio) |
+| 1–3 | `bridge_path`, `tunnel_path`, `draina_path` | Puentes, túneles y drenajes (opcionales) |
+| 4–8 | `fl_rive_raw`, `fl_coas_raw`, `ts_coas_raw`, `earthqu_raw`, `liquefa_raw` | Rásters de amenaza: inundación fluvial, costera, tsunami, sismo y licuefacción |
+| 9 | `mod_tp_poly` | Polígono de modificadores por cambio climático (opcional) |
+| 10 | `vulner_data` | Base de funciones de vulnerabilidad, por ejemplo `FVU_BSA_V3.csv` (obligatorio) |
+| 11 | `operat_data` | Base de costos de operación vehicular, CSV `taxonomy,COV,OCU` (opcional) |
+| 12 | `gdppca_doub` | PIB per cápita por día (opcional) |
+| 13 | `road_segme` | Longitud de segmento en metros (obligatorio) |
+
+3. Ejecutar.
+
+El flujo completo es:
+
+1. Muestreo de las amenazas sobre la red vial y sus componentes
+2. Cálculo del daño y del Daño Anual Esperado (DAE) con las funciones de vulnerabilidad
+3. Cálculo de la Pérdida Anual Esperada (PAE) con rutas alternas, si se ingresan los parámetros 11 y 12
+4. Índice de priorización (`Priority`)
+5. Escenarios de cambio climático, si se ingresa el parámetro 9
+6. Escritura de las capas de resultados y del registro de la corrida
 
 ## Archivos de entrada
 
@@ -164,9 +126,7 @@ El motor depende de `arcpy`, por lo que no tiene pruebas unitarias automatizadas
 | PIB per cápita por día (12) | Número | Valor del tiempo de las personas usuarias durante la interrupción |
 | Longitud de segmento (13) | Número (m) | Distancia entre los puntos de muestreo sobre la red, por ejemplo 30 m |
 
-El detalle de los datos obligatorios y opcionales está en la página [Datos de entrada](https://joseafitoria0704.github.io/BSA2-Tool/guia-usuario/datos-entrada/) del sitio de documentación.
-
-## Archivos de salida (en `BSA2.gdb`, junto a `BSA2.py`)
+## Archivos de salida (en `BSA2.gdb`)
 
 | Salida | Contenido |
 | --- | --- |
@@ -184,13 +144,13 @@ Campos principales de las capas de resultados:
 | `Priority` | Índice de priorización: `DAE_total + PAE_total` |
 | `*_mod_{escenario}`, `Priority_mod_{escenario}` | Resultados bajo cada escenario de cambio climático (solo con el parámetro 9) |
 
-Los resultados se añaden automáticamente al mapa activo de ArcGIS Pro.
-
 ---
 
-# 📐 Descripción del motor de cálculo
+# 📐 Descripción de módulos
 
-`toolbox/BSA2.py` contiene un solo script con la función `main()` y funciones auxiliares agrupadas por etapa:
+## toolbox/BSA2.py
+
+Un solo script con la función `main()` y funciones auxiliares agrupadas por etapa:
 
 | Etapa | Funciones | Qué hacen |
 | --- | --- | --- |
@@ -203,52 +163,6 @@ Los resultados se añaden automáticamente al mapa activo de ArcGIS Pro.
 | Cambio climático | `parse_tp_fields`, `apply_TRmods`, `compute_mod_totals` | Recalcula el DAE y la PAE con los periodos de retorno modificados de cada escenario |
 
 El orden de `arcpy.GetParameterAsText(0…13)` en `main()` debe coincidir con el de los parámetros de `toolbox/BSA2.atbx`, que además declara 4 salidas derivadas (índices 14–17). La metodología de cada módulo se explica en la sección **Metodología** del sitio de documentación.
-
----
-
-# 📁 Estructura del repositorio
-
-```
-/
-├── toolbox/
-│   ├── BSA2.py               motor de cálculo (toolbox de ArcGIS Pro)
-│   └── BSA2.atbx             definición del toolbox y de sus 14 parámetros
-├── data/
-│   └── FVU_BSA_V3.csv        funciones de vulnerabilidad
-├── docs/                     sitio de documentación MkDocs (ES: *.md, EN: *.en.md)
-├── .github/workflows/        build.yml (SonarQube), docs.yml (sitio)
-├── mkdocs.yml                configuración del sitio
-├── requirements-docs.txt     dependencias para construir el sitio
-├── sonar-project.properties  configuración del análisis de calidad de código (SonarQube)
-├── README.md
-├── README-EN.md
-└── LICENSE.md
-```
-
----
-
-# 📚 Documentación completa
-
-El sitio de documentación (en `docs/`) es bilingüe y tiene estas secciones:
-
-| Sección | Contenido |
-| --- | --- |
-| Metodología | Antecedentes, propósito y alcances, conceptos clave, arquitectura, módulos de amenaza, exposición, vulnerabilidad y criticidad, cálculo de riesgo, estructura de datos |
-| Primeros pasos | Requisitos, instalación, organización de datos, interfaz de la herramienta |
-| Guía de Usuario | Flujo de trabajo, datos de entrada, configuración de una corrida, resultados |
-| Dashboard | Descripción general, exploración de métricas, resultados por país |
-| Recursos | Referencias bibliográficas, preguntas frecuentes |
-| Glosario | Conceptos y diccionario de siglas |
-
-**Consulte el sitio en línea: [https://joseafitoria0704.github.io/BSA2-Tool/](https://joseafitoria0704.github.io/BSA2-Tool/)** (versión en inglés: [https://joseafitoria0704.github.io/BSA2-Tool/en/](https://joseafitoria0704.github.io/BSA2-Tool/en/)).
-
-El workflow `docs.yml` lo compila y publica en GitHub Pages automáticamente en cada *push* a `main`.
-
----
-
-# 🤝 Cómo contribuir
-
-Las contribuciones son bienvenidas. Haga un *fork*, desarrolle el cambio en una rama y abra un *pull request* que lo documente. Para reportar fallos, abra un *issue* con la versión de ArcGIS Pro, los parámetros usados y el mensaje de error. En el código y la documentación, distinga siempre el **DAE** (daño físico) de la **PAE** (pérdida por interrupción).
 
 ---
 
@@ -313,18 +227,17 @@ La metodología y el motor de cálculo del BSA 2.0 los desarrollan las divisione
 
 ---
 
-# ℹ️ Información adicional
+# 🤝 Cómo contribuir
 
-- **Dashboards de resultados** (ArcGIS Experience, publicados aparte; la herramienta no los genera): [República Dominicana](https://experience.arcgis.com/experience/f9ef8a09343e49b8828d590fbc82bae0) · [Costa Rica](https://experience.arcgis.com/experience/e1c2ebe138554254b29f5f0ea74f2302) · [El Salvador](https://experience.arcgis.com/experience/a9258d5c9ffe4cd0aa6b5fdef675c659)
-- **Herramienta relacionada:** [LEC Tool](https://github.com/EL-BID/LEC-Tool), del BID, para curvas de excedencia de pérdidas y evaluación de estrategias de gestión financiera del riesgo.
+Haga un *fork*, proponga el cambio con un *pull request* y reporte los fallos en un *issue*, indicando la versión de ArcGIS Pro, los parámetros usados y el mensaje de error.
 
 ---
 
 # 📑 Licencia
 
-El software se distribuye bajo la **Licencia de Software de Código Abierto del BID** (vigente desde diciembre de 2025). Consulte [LICENSE.md](LICENSE.md). La Documentación de Soporte y Uso está licenciada bajo **Creative Commons CC-BY 4.0**.
+El software se distribuye bajo la Licencia de Software de Código Abierto del BID ([LICENSE.md](LICENSE.md)). La Documentación de Soporte y Uso está licenciada bajo Creative Commons CC-BY 4.0.
 
-Copyright © 2026. Banco Interamericano de Desarrollo ("BID"). Uso autorizado.
+---
 
 ## Limitación de responsabilidades
 
